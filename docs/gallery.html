@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabin 77 — a cozy room, cut into 77 game-ready assets</title>
+<meta name="description" content="77 low-poly, game-ready assets from one warm little cabin room: GLB and Blender sources, PBR textures, 302 extraction renders and 382 prompts. CC BY 4.0.">
+<meta name="theme-color" content="#f6efe2">
+<meta property="og:title" content="Cabin 77 — 77 game-ready assets and the prompts that made them">
+<meta property="og:description" content="A tiny cabin room, deconstructed into modular low-poly assets. GLB + Blender sources, reference renders, and every modeling and image-generation prompt.">
+<meta property="og:image" content="https://mushan-bit.github.io/cabin-77/docs/media/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" as="image" href="media/hero.jpg">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="gallery.html" aria-label="Cabin 77 home">
+      <svg width="25" height="25" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="3" y="0" width="2" height="1" fill="#c4622d"/><rect x="0" y="3" width="1" height="2" fill="#c4622d"/>
+        <rect x="7" y="3" width="1" height="2" fill="#c4622d"/><rect x="3" y="7" width="2" height="1" fill="#c4622d"/>
+        <rect x="1" y="1" width="1" height="1" fill="#dfae58"/><rect x="6" y="1" width="1" height="1" fill="#dfae58"/>
+        <rect x="1" y="6" width="1" height="1" fill="#dfae58"/><rect x="6" y="6" width="1" height="1" fill="#dfae58"/>
+        <rect x="2" y="2" width="4" height="4" fill="#dfae58"/><rect x="3" y="3" width="2" height="2" fill="#c4622d"/>
+      </svg>
+      <b>Cabin 77</b><span>asset kit</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#kit">Kit</a>
+      <a href="#prompts">Prompts</a>
+      <a href="imagegen.html">Renders</a>
+      <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/catalog.md">Catalog</a>
+      <a class="gh" href="https://github.com/MuShan-bit/cabin-77">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">77 pieces · one sunset-lit room</span>
+        <h1>A tiny cabin, cut into <em>77</em> pieces.</h1>
+        <p class="lede">Ochre and teal walls, a bed under the window, a desk still warm from the screen. Seventy-seven interior props, modelled, textured and exported for Blender and Three.js — with the prompts that built them.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#kit">Browse the kit <span aria-hidden="true">↓</span></a>
+          <a class="btn ghost" href="scene.html">Open the 3D scene <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-stats">
+          <div><b>77</b><span>assets</span></div>
+          <div><b>41,542</b><span>triangles</span></div>
+          <div><b>302</b><span>renders</span></div>
+          <div><b>382</b><span>prompts</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="sun-stamp">77<br>PIECES<br>1 ROOM</div>
+        <figure class="hero-frame" style="margin:0">
+          <img src="media/hero.jpg" width="1536" height="1024" alt="The assembled Cabin 77 room: ochre and teal walls, bed, desk, window with sunset, and warm LED strips.">
+        </figure>
+        <div class="hero-note">
+          <span><b>Assembled scene</b> · E001–E077 · Cycles</span>
+        </div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-inner"><span>GLB 2.0</span><span>Blender 5.2 sources</span><span>PBR textures</span><span>Three.js ready</span><span>CC BY 4.0</span><span>382 prompts included</span></div>
+    </div>
+  </section>
+
+  <section class="section kit" id="kit">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">The kit</span>
+          <h2>Everything in the room, as separable parts.</h2>
+        </div>
+        <p>Each asset has its own origin, materials and texture set — drop one in, or assemble all 77.</p>
+      </div>
+      <div class="toolbar" id="toolbar">
+        <div class="toolbar-row">
+          <div class="search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input id="search" type="search" placeholder="Search E025, chair, 书柜…" aria-label="Search assets">
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+          <div class="toolbar-right">
+            <label class="select"><span class="sr-only">Sort assets</span>
+              <select id="sort">
+                <option value="id">Sort · ID</option>
+                <option value="tris-desc">Triangles · high → low</option>
+                <option value="tris-asc">Triangles · low → high</option>
+                <option value="name">Name · A → Z</option>
+              </select>
+            </label>
+            <span class="count" id="count">77 assets</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section prompts" id="prompts">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">The paper trail</span>
+          <h2>Two prompt layers, kept with the parts.</h2>
+        </div>
+        <p>Nothing here was generated from a single magic sentence. Each object was first drawn from four strict views, then built against a written modeling contract.</p>
+      </div>
+      <div class="prompt-grid">
+        <figure class="prompt-visual" style="margin:0">
+          <img src="media/sheet-example.jpg" width="1198" height="682" alt="Contact sheet for E025 Gaming chair: rear three-quarter, front, right, top and front three-quarter views.">
+          <figcaption><span>E025 · Gaming chair</span><span>5-view QC sheet</span></figcaption>
+        </figure>
+        <div>
+          <ol class="steps">
+            <li>
+              <h3>Extract, four times over.</h3>
+              <p>302 image prompts ask for a source-angle render plus orthographic front, right and top views — same scale, transparent background, occluders removed. <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/prompts-imagegen.md">Read the extraction prompts</a>.</p>
+            </li>
+            <li>
+              <h3>Build against a contract.</h3>
+              <p>Each of the 77 modeling prompts fixes a triangle ceiling, a component breakdown, required hidden geometry, exclusions and acceptance checks. Copy one file, run it in your own agent. <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/prompts-modeling.md">Read the modeling prompts</a>.</p>
+            </li>
+            <li>
+              <h3>Check the seams.</h3>
+              <p>The contact sheets are the QC record; the catalog keeps delivered tris against budget. Every asset ships as GLB with embedded textures plus a Blender source file.</p>
+            </li>
+          </ol>
+          <span class="prompt-count">382 prompts · 77 catalogs · one reference image</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="wrap notes-inner">
+      <div>
+        <span class="kicker">Notes</span>
+        <h2>Read before you remix.</h2>
+      </div>
+      <ul>
+        <li><b>Partial reference set.</b> E011 has only its front extraction; three of its four view prompts exist but were not rendered. E015 is a single flat floor albedo by design.</li>
+        <li><b>Written in Chinese.</b> The prompts are Chinese-language originals; asset names are bilingual. Geometry, budgets and deliverables are language-independent.</li>
+        <li><b>Generated with care and AI.</b> Concept, renders and meshes were produced with generative models plus Blender under human direction. Check provenance and licence before commercial use; no warranty of non-infringement.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="gallery.html">
+        <svg width="22" height="22" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="3" y="0" width="2" height="1" fill="#dfae58"/><rect x="0" y="3" width="1" height="2" fill="#dfae58"/>
+          <rect x="7" y="3" width="1" height="2" fill="#dfae58"/><rect x="3" y="7" width="2" height="1" fill="#dfae58"/>
+          <rect x="2" y="2" width="4" height="4" fill="#c4622d"/><rect x="3" y="3" width="2" height="2" fill="#dfae58"/>
+        </svg>
+        <b>Cabin 77</b><span>open kit</span>
+      </a>
+      <p class="footer-lede">A miniature sunset cabin, deconstructed for games. Made with Blender, a lot of reference renders, and prompts kept deliberately in the open.</p>
+    </div>
+    <div class="footer-links">
+      <div><b>Explore</b><a href="#kit">Asset kit</a><a href="imagegen.html">Extraction renders</a><a href="scene.html">3D scene</a></div>
+      <div><b>Documents</b><a href="https://github.com/MuShan-bit/cabin-77/blob/main/README.md">README</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/catalog.md">Catalog</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/pipeline.md">Pipeline</a></div>
+      <div><b>Source</b><a href="https://github.com/MuShan-bit/cabin-77">GitHub</a><a href="https://github.com/MuShan-bit/cabin-77/releases">Releases</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/LICENSE">CC BY 4.0</a></div>
+    </div>
+    <div class="footer-base"><span>Cabin 77 · 2026 · CC BY 4.0</span><span>77 assets · 382 prompts</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="modal-close" id="m-close" aria-label="Close asset">✕</button>
+    <div class="stage">
+      <div class="stage-loader" id="m-loader">Loading GLB…</div>
+      <model-viewer id="m-viewer" camera-controls auto-rotate interaction-prompt="none" shadow-intensity="0.55" environment-image="neutral" exposure="1" alt=""></model-viewer>
+      <div class="stage-fallback" id="m-fallback">This browser could not load the GLB preview. Download the file instead.</div>
+      <div class="stage-tools">
+        <button class="btn" id="m-reset" type="button">Reset view</button>
+        <a class="btn" id="m-glb" href="#" target="_blank" rel="noopener">Download GLB ↗</a>
+        <span class="hint">Drag to orbit · scroll to zoom</span>
+      </div>
+    </div>
+    <div class="modal-info" id="m-info">
+      <span class="eyebrow" id="m-eyebrow">E000 · Category</span>
+      <h2 id="m-title">Loading</h2>
+      <p class="zh" id="m-zh"></p>
+      <dl class="specs" id="m-specs"></dl>
+      <div class="link-row" id="m-links"></div>
+      <div class="subhead"><h3>Reference renders</h3><a id="m-all-refs" href="imagegen.html">All 302 ↗</a></div>
+      <div class="refs" id="m-refs"></div>
+      <div class="subhead"><h3>Modeling prompt</h3><button class="copy-btn" id="m-copy" type="button">Copy</button></div>
+      <div class="prompt-box loading" id="m-prompt-box"><pre id="m-prompt">Loading prompt…</pre></div>
+      <div class="link-row" style="margin-top:8px"><a class="pill" id="m-prompt-file" href="#" target="_blank" rel="noopener">Open prompt.md ↗</a></div>
+      <div class="modal-nav">
+        <button id="m-prev" type="button">← Previous</button>
+        <span class="modal-count" id="m-count">1 / 77</span>
+        <button id="m-next" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lb-close" aria-label="Close image">✕</button>
+  <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous image">‹</button>
+  <button class="lb-nav lb-next" id="lb-next" aria-label="Next image">›</button>
+  <figure>
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+</div>
+
+<noscript><div class="wrap" style="padding:40px 32px"><p>The interactive gallery needs JavaScript. You can browse the full table in the <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/catalog.md">catalog</a>.</p></div></noscript>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/gallery.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</body>
+</html>

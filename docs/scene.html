@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabin 77 — assembled scene</title>
+<meta name="description" content="Orbit the assembled Cabin 77 room: 77 modular assets in one Blender scene, exported as a 3.9 MB web GLB.">
+<meta name="theme-color" content="#171513">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="scene-page">
+<div class="scene-viewport">
+  <model-viewer id="v" src="../assets/scene/cabin-web.glb" poster="media/hero.jpg" camera-controls auto-rotate interaction-prompt="none"
+    environment-image="neutral" shadow-intensity="0.45" exposure="1.02" camera-orbit="38deg 66deg auto"
+    alt="The assembled Cabin 77 room, seen in 3D.">
+  </model-viewer>
+</div>
+
+<div class="scene-hud">
+  <div class="scene-top">
+    <a class="scene-brand" href="gallery.html">
+      <svg width="22" height="22" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="3" y="0" width="2" height="1" fill="#c4622d"/><rect x="0" y="3" width="1" height="2" fill="#c4622d"/>
+        <rect x="7" y="3" width="1" height="2" fill="#c4622d"/><rect x="3" y="7" width="2" height="1" fill="#c4622d"/>
+        <rect x="2" y="2" width="4" height="4" fill="#dfae58"/><rect x="3" y="3" width="2" height="2" fill="#c4622d"/>
+      </svg>
+      Cabin 77 <span>assembled scene</span>
+    </a>
+    <div class="scene-actions">
+      <a class="btn small ghost" href="gallery.html">← All 77 assets</a>
+      <a class="btn small ghost" href="../assets/scene/cabin-web.glb" download>Download GLB ↓</a>
+    </div>
+  </div>
+
+  <div>
+    <div class="scene-card">
+      <span class="mono">E001–E077 · web edition</span>
+      <h1>One room, 77 assets.</h1>
+      <p>The assembled cabin as a 3.7 MB web export. Drag to orbit, scroll or pinch to zoom. This preview is the Three.js-friendly edition from the companion site; each asset also ships individually with a Blender source.</p>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <span class="scene-hint"><b>Drag</b> to orbit · <b>scroll</b> to zoom · <b>right-drag</b> to pan</span>
+    <div class="scene-actions">
+      <button class="btn small ghost" id="spin" type="button">Pause spin</button>
+      <button class="btn small ghost" id="reset" type="button">Reset view</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+(function () {
+  var v = document.getElementById("v");
+  var spin = document.getElementById("spin");
+  function setSpin(on) {
+    if (on) { v.setAttribute("auto-rotate", ""); spin.textContent = "Pause spin"; }
+    else { v.removeAttribute("auto-rotate"); spin.textContent = "Auto spin"; }
+  }
+  spin.addEventListener("click", function () { setSpin(!v.hasAttribute("auto-rotate")); });
+  document.getElementById("reset").addEventListener("click", function () {
+    v.removeAttribute("camera-orbit");
+    v.removeAttribute("camera-target");
+    if (v.resetTurntableRotation) v.resetTurntableRotation();
+    setSpin(true);
+  });
+})();
+</script>
+</body>
+</html>
