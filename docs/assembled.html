@@ -82,7 +82,7 @@
         <div class="viewer-loading" id="loading">Loading scene…</div>
         <model-viewer id="av" src="../assets/scene/cabin-web.glb" poster="media/assembled-desk.jpg"
           camera-controls auto-rotate interaction-prompt="none" environment-image="neutral"
-          shadow-intensity="0.45" exposure="1.02" camera-orbit="38deg 66deg 82%"
+          shadow-intensity="0.45" exposure="1.02" camera-orbit="38deg 66deg auto"
           alt="The assembled Cabin 77 room in 3D."></model-viewer>
         <div class="viewer-ui">
           <div class="segmented" role="group" aria-label="Model version">
@@ -210,12 +210,6 @@
     full: { src: "../assets/scene/cabin-assembled.glb", size: "41.2 MB" }
   };
   var current = "web";
-
-  function fitInitialOrbit() {
-    viewer.setAttribute("camera-orbit", window.matchMedia("(max-width: 900px)").matches
-      ? "38deg 66deg auto" : "38deg 66deg 82%");
-  }
-  fitInitialOrbit();
 
   function setModel(key) {
     current = key;
