@@ -93,3 +93,12 @@
 | [E075](../prompts/modeling/E075.md) | Bookcase lower book 06<br>书柜下层第三格书 06 | Books | Low | 144 / 144 | [GLB](../assets/models/E075/E075.glb) · [BLEND](../assets/models/E075/E075.blend) · [sheet](../assets/models/E075/E075_views.jpg) | [modeling](../prompts/modeling/E075.md) |
 | [E076](../prompts/modeling/E076.md) | Bookcase lower book 07<br>书柜下层第三格书 07 | Books | Low | 144 / 144 | [GLB](../assets/models/E076/E076.glb) · [BLEND](../assets/models/E076/E076.blend) · [sheet](../assets/models/E076/E076_views.jpg) | [modeling](../prompts/modeling/E076.md) |
 | [E077](../prompts/modeling/E077.md) | Bookcase lower book 08<br>书柜下层第三格书 08 | Books | Low | 144 / 144 | [GLB](../assets/models/E077/E077.glb) · [BLEND](../assets/models/E077/E077.blend) · [sheet](../assets/models/E077/E077_views.jpg) | [modeling](../prompts/modeling/E077.md) |
+
+## Assembled scene
+
+| File | Size | What it is |
+|---|---:|---|
+| [cabin-assembled.glb](../assets/scene/cabin-assembled.glb) | 41.2 MB | all 77 assets merged, embedded textures |
+| [cabin-assembled.blend](../assets/scene/cabin-assembled.blend) | 39.6 MB | Blender 5.2 source scene |
+| [cabin-web.glb](../assets/scene/cabin-web.glb) | 3.9 MB | lightweight web edition |
+| Stats | 41,542 tris · 443 nodes · 359 meshes · 214 materials | [Open the 3D showcase](assembled.html) |

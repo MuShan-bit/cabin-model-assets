@@ -170,6 +170,7 @@ def glb_info(path: Path):
         "bytes": length, "tris": tris, "verts": verts,
         "meshes": len(j.get("meshes", [])), "nodes": len(j.get("nodes", [])),
         "materials": len(j.get("materials", [])), "images": len(j.get("images", [])),
+        "textures": len(j.get("textures", [])),
         "animations": len(j.get("animations", [])), "skins": len(j.get("skins", [])),
         "generator": j.get("asset", {}).get("generator", ""),
     }
@@ -245,6 +246,22 @@ def main():
             "sources": sources,
             "prompt": f"prompts/modeling/{aid}.md",
         })
+    scene_files = {
+        "glb": "assets/scene/cabin-assembled.glb",
+        "blend": "assets/scene/cabin-assembled.blend",
+        "web": "assets/scene/cabin-web.glb",
+        "showcase": "docs/assembled.html",
+    }
+    scene_info = glb_info(ROOT / scene_files["glb"]) if (ROOT / scene_files["glb"]).exists() else {}
+    scene = {
+        "name": "Assembled cabin",
+        "assets": len(assets),
+        "triangles": scene_info.get("tris", 0),
+        "files": scene_files,
+        "glb": scene_info,
+        "footprint_m": [5.79, 5.79],
+        "height_m": 3.28,
+    }
     ceiling = total_budget
     stats = {
         "assets": len(assets),
@@ -274,6 +291,7 @@ def main():
             if any(a["category"] == cid for a in assets)
         ],
         "assets": assets,
+        "scene": scene,
     }
     (ROOT / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -348,6 +366,17 @@ def main():
             f"[GLB](../{a['files']['glb']}) · [BLEND](../{a['files']['blend']}) · [sheet](../{a['files']['views']}) | "
             f"[modeling](../prompts/modeling/{a['id']}.md) |"
         )
+    cat_lines += ["", "## Assembled scene", "",
+                  "| File | Size | What it is |", "|---|---:|---|",
+                  f"| [cabin-assembled.glb](../{scene_files['glb']}) | "
+                  f"{scene_info.get('bytes', 0) / 1000000:.1f} MB | all 77 assets merged, embedded textures |",
+                  f"| [cabin-assembled.blend](../{scene_files['blend']}) | "
+                  f"{(ROOT / scene_files['blend']).stat().st_size / 1000000:.1f} MB | Blender 5.2 source scene |",
+                  f"| [cabin-web.glb](../{scene_files['web']}) | "
+                  f"{(ROOT / scene_files['web']).stat().st_size / 1000000:.1f} MB | lightweight web edition |",
+                  f"| Stats | {scene['triangles']:,} tris · {scene_info.get('nodes', 0)} nodes · "
+                  f"{scene_info.get('meshes', 0)} meshes · {scene_info.get('materials', 0)} materials | "
+                  f"[Open the 3D showcase](assembled.html) |"]
     (ROOT / "docs" / "catalog.md").write_text("\n".join(cat_lines) + "\n", encoding="utf-8")
 
     print(json.dumps(stats, ensure_ascii=False, indent=1))

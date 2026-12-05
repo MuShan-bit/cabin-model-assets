@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://mushan-bit.github.io/cabin-77/"><b>在线浏览 ↗</b></a> ·
-  <a href="https://mushan-bit.github.io/cabin-77/docs/scene.html">3D 场景</a> ·
+  <a href="https://mushan-bit.github.io/cabin-77/docs/assembled.html">组合小屋</a> ·
   <a href="docs/catalog.md">资产目录</a> ·
   <a href="docs/prompts-modeling.md">建模提示词</a> ·
   <a href="docs/prompts-imagegen.md">生图提示词</a> ·
@@ -57,7 +57,7 @@
 | **382 条提示词** | **77** 条建模提示词 + **305** 条生图提示词，一条请求一个文件，可直接复制。 |
 | **93 个贴图文件** | 有独立贴图的资产提供散图；GLB 内部已嵌入所用贴图。 |
 | **五视图接触表** | 每件一张 QC 图，例如 <code>assets/models/E025/E025_views.jpg</code>。 |
-| **cabin-web.glb** | 3.7 MB 的整屋 Web 版，供 Three.js 与 model-viewer 直接加载。 |
+| **组合小屋** | 完整 GLB（41.2 MB）+ Blender 源文件（39.6 MB）+ 3.7 MB Web 版，77 件资产合为一个场景。 |
 | **catalog.json** | 全部资产、面数、预算、文件路径、参考图与提示词路径。 |
 
 总计：**交付 41,542 三角面，上限 43,792（94.9%）**；房间约 **5.8 × 5.8 × 3.3 米**。
@@ -86,9 +86,21 @@ Blender 文件为 Z 轴向上，单位是米；GLB 按 glTF 规范转为 Y 轴�
     <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
     <model-viewer src="assets/models/E025/E025.glb" camera-controls auto-rotate></model-viewer>
 
-### 整屋场景
+### 组合小屋
 
-<code>assets/scene/cabin-web.glb</code> 是 E001–E077 的整屋 Web 导出，3.7 MB，用于[在线场景](https://mushan-bit.github.io/cabin-77/docs/scene.html)。它来自配套 Three.js 项目的合并优化版本；需要完整材质与拓扑时请使用逐件文件。
+<p align="center">
+  <img src="docs/media/assembled-window.jpg" alt="组合完成的 Cabin 77 小屋：床、夕阳窗、书桌、搁板与灯带在同一场景中。" width="100%">
+</p>
+
+77 件资产重新合并成一个完整场景，提供三种用法：
+
+- <code>assets/scene/cabin-assembled.glb</code>：41.2 MB 完整模型，443 节点、359 个网格、214 个材质，贴图内嵌。
+- <code>assets/scene/cabin-assembled.blend</code>：39.6 MB Blender 5.2 场景，保留相机与灯光。
+- <code>assets/scene/cabin-web.glb</code>：3.7 MB Web 版，与配套 Three.js 项目使用同一份轻量构建。
+
+**[打开组合小屋展示](https://mushan-bit.github.io/cabin-77/docs/assembled.html)** · [全屏 3D](https://mushan-bit.github.io/cabin-77/docs/scene.html) · [GLB](assets/scene/cabin-assembled.glb) · [Blender](assets/scene/cabin-assembled.blend)
+
+需要干净原点、逐件材质与可编辑拓扑时，仍建议使用单件资产。
 
 ## 浏览素材
 
@@ -165,14 +177,17 @@ Blender 文件为 Z 轴向上，单位是米；GLB 按 glTF 规范转为 Y 轴�
     │  ├─ models/E001 … E077/     GLB、BLEND、贴图、五视图接触表
     │  ├─ imagegen-web/E001 …/    302 张 Web 参考渲染
     │  ├─ thumbs/                 画廊方形缩略图
-    │  └─ scene/cabin-web.glb     3.7 MB 整屋 Web 场景
+    │  ├─ scene/cabin-assembled.glb   41.2 MB 组合模型
+    │  ├─ scene/cabin-assembled.blend 39.6 MB Blender 源场景
+    │  └─ scene/cabin-web.glb         3.7 MB Web 版
     ├─ prompts/
     │  ├─ modeling/E001.md …      逐件建模提示词
     │  └─ imagegen/E001/…         逐张生图提示词
     ├─ docs/
     │  ├─ gallery.html            素材画廊
     │  ├─ imagegen.html           参考图墙
-    │  ├─ scene.html              整屋 3D 场景
+    │  ├─ assembled.html          组合小屋展示与完整模型
+    │  ├─ scene.html              全屏 3D 场景
     │  ├─ catalog.md              自动生成的逐件目录
     │  ├─ pipeline.md             技术说明
     │  ├─ prompts-modeling.md     77 条建模提示词合集

@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://mushan-bit.github.io/cabin-77/"><b>Browse the kit ↗</b></a> ·
-  <a href="https://mushan-bit.github.io/cabin-77/docs/scene.html">3D scene</a> ·
+  <a href="https://mushan-bit.github.io/cabin-77/docs/assembled.html">Assembled cabin</a> ·
   <a href="docs/catalog.md">Catalog</a> ·
   <a href="docs/prompts-modeling.md">Modeling prompts</a> ·
   <a href="docs/prompts-imagegen.md">Extraction prompts</a> ·
@@ -57,7 +57,7 @@ Two things make this repository unusual:
 | **382 prompts** | **77** modeling prompts, **305** image-extraction prompts. One file per request, ready to copy. |
 | **93 texture files** | Loose maps on the assets; GLBs embed their images. |
 | **5-view contact sheets** | One QC sheet per asset (<code>assets/models/E001/E001_views.jpg</code>, …). |
-| **cabin-web.glb** | 3.7 MB web-optimized assembly of E001–E077 for Three.js and model-viewer. |
+| **Assembled cabin** | Full GLB (41.2 MB) + Blender source (39.6 MB) + a 3.7 MB web edition, all 77 assets in one scene. |
 | **catalog.json** | Every asset, triangle count, budget, file path, reference render and prompt path. |
 
 Totals: **41,542 triangles delivered against a 43,792 ceiling (94.9 %)**, in a room roughly **5.8 × 5.8 × 3.3 m**.
@@ -86,9 +86,21 @@ The Blender files are Z-up and use metres. GLBs are Y-up as required by glTF. Or
     <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
     <model-viewer src="assets/models/E025/E025.glb" camera-controls auto-rotate></model-viewer>
 
-### The assembled room
+### The assembled cabin
 
-<code>assets/scene/cabin-web.glb</code> is the complete 77-asset room in a 3.7 MB web export, used by the [live scene](https://mushan-bit.github.io/cabin-77/docs/scene.html). It is a merged, web-friendly edition from the companion Three.js project; use the per-asset files when you need materials and topology intact.
+<p align="center">
+  <img src="docs/media/assembled-window.jpg" alt="The assembled Cabin 77 room: bed, sunset window, desk, shelf and LED strips in one scene." width="100%">
+</p>
+
+All 77 pieces, merged back into one scene. Three ways to use it:
+
+- <code>assets/scene/cabin-assembled.glb</code> — 41.2 MB full-detail model: 443 nodes, 359 meshes, 214 materials, embedded textures.
+- <code>assets/scene/cabin-assembled.blend</code> — 39.6 MB Blender 5.2 scene with the camera and light rig.
+- <code>assets/scene/cabin-web.glb</code> — 3.7 MB lightweight web edition, the same build used by the companion Three.js site.
+
+**[Open the assembled showcase](https://mushan-bit.github.io/cabin-77/docs/assembled.html)** · [full-screen 3D](https://mushan-bit.github.io/cabin-77/docs/scene.html) · [GLB](assets/scene/cabin-assembled.glb) · [Blender](assets/scene/cabin-assembled.blend)
+
+Use the per-asset files when you need clean origins, per-object materials and editable topology.
 
 ## Browse the kit
 
@@ -165,14 +177,17 @@ A longer technical write-up, including the view conventions, prompt anatomy and 
     │  ├─ models/E001 … E077/     GLB, BLEND, textures, 5-view sheet
     │  ├─ imagegen-web/E001 …/    302 web reference renders
     │  ├─ thumbs/                 square gallery thumbnails
-    │  └─ scene/cabin-web.glb     3.7 MB assembled web scene
+    │  ├─ scene/cabin-assembled.glb   41.2 MB assembled model
+    │  ├─ scene/cabin-assembled.blend 39.6 MB Blender source
+    │  └─ scene/cabin-web.glb         3.7 MB web edition
     ├─ prompts/
     │  ├─ modeling/E001.md …      one copy-ready modeling prompt per asset
     │  └─ imagegen/E001/…         one copy-ready extraction prompt per render
     ├─ docs/
     │  ├─ gallery.html            the kit browser
     │  ├─ imagegen.html           the reference wall
-    │  ├─ scene.html              assembled 3D scene
+    │  ├─ assembled.html          assembled showcase + full model
+    │  ├─ scene.html              full-screen 3D scene
     │  ├─ catalog.md              generated per-asset table
     │  ├─ pipeline.md             technical write-up
     │  ├─ prompts-modeling.md     original 77 modeling prompts

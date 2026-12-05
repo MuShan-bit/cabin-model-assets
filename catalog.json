@@ -5856,5 +5856,34 @@
    ],
    "prompt": "prompts/modeling/E077.md"
   }
- ]
+ ],
+ "scene": {
+  "name": "Assembled cabin",
+  "assets": 77,
+  "triangles": 41542,
+  "files": {
+   "glb": "assets/scene/cabin-assembled.glb",
+   "blend": "assets/scene/cabin-assembled.blend",
+   "web": "assets/scene/cabin-web.glb",
+   "showcase": "docs/assembled.html"
+  },
+  "glb": {
+   "bytes": 41152896,
+   "tris": 41542,
+   "verts": 51023,
+   "meshes": 359,
+   "nodes": 443,
+   "materials": 214,
+   "images": 100,
+   "textures": 127,
+   "animations": 0,
+   "skins": 0,
+   "generator": "Khronos glTF Blender I/O v5.2.41"
+  },
+  "footprint_m": [
+   5.79,
+   5.79
+  ],
+  "height_m": 3.28
+ }
 }

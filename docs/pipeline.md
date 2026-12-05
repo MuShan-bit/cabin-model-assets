@@ -101,9 +101,14 @@ The generated catalog records delivered triangles, budget, material/image counts
 
 ## 6 · Assembly and web export
 
-The cabin assets (E001–E077) were assembled in one Blender scene with a fixed isometric camera and a small studio light rig. That scene produced <code>docs/media/hero.jpg</code> and the release-pack composite.
+The cabin assets (E001–E077) were assembled in one Blender scene with a fixed isometric camera and a small studio light rig. That scene produced <code>docs/media/hero.jpg</code>, the assembled showcase renders, and the release-pack composite.
 
-For the browser, the assembly was merged into a lightweight GLB (<code>assets/scene/cabin-web.glb</code>, 3.7 MB). That export prioritises load time over editability: materials are merged, textures are reduced, and object-level material assignments are simplified. Use the individual assets for production work.
+The assembly is published in two editions:
+
+- **Full fidelity:** <code>assets/scene/cabin-assembled.glb</code> (41.2 MB) and <code>cabin-assembled.blend</code> (39.6 MB). The GLB embeds its textures; the Blender file keeps the assembly, camera and light rig. This is the source of the showcase renders at 1600 px.
+- **Web edition:** <code>assets/scene/cabin-web.glb</code> (3.7 MB), a merged export for the <code>docs/scene.html</code> viewer and the companion Three.js project. It prioritises load time over editability: materials are merged, textures are reduced, and object-level material assignments are simplified.
+
+The assembled model is best for viewing, staging and quick integration. Use the individual assets for production work.
 
 ## 7 · Reproduction
 
@@ -146,6 +151,9 @@ No private service, account or dataset is required. The main cost is iteration t
     prompts/modeling/E025.md               copy-ready modeling prompt
     prompts/imagegen/E025/…md              copy-ready extraction prompt
     assets/thumbs/E025.webp                square gallery thumbnail
+    assets/scene/cabin-assembled.glb        assembled model, 41.2 MB
+    assets/scene/cabin-assembled.blend      assembled Blender source, 39.6 MB
+    assets/scene/cabin-web.glb              lightweight web edition, 3.7 MB
 
 Reference renders keep the original production filename, for example <code>E025_gaming_chair_source.png</code>. The only transformation applied for the repository is resizing to a 720 px long edge and WebP encoding.
 
@@ -157,5 +165,6 @@ Reference renders keep the original production filename, for example <code>E025_
 - <code>stats</code>: assets, triangles, budget, renders, prompts, textures, GLB bytes
 - <code>categories</code>: id, English/Chinese name, count
 - <code>assets[]</code>: id, bilingual name, category, difficulty, budget, tris, verts, file paths, GLB statistics, available reference renders, modeling prompt path
+- <code>scene</code>: assembled model paths, GLB statistics, footprint and showcase path
 
 The gallery and the markdown catalog are both generated from this file. If a field is missing, the generator fails rather than silently dropping a link.
