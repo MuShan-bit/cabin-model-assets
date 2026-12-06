@@ -184,7 +184,6 @@ A longer technical write-up, including the view conventions, prompt anatomy and 
     ├─ assets/
     │  ├─ models/E001 … E077/     GLB, BLEND, textures, 5-view sheet
     │  ├─ imagegen-web/E001 …/    302 web reference renders
-    │  ├─ thumbs/                 square gallery thumbnails
     │  ├─ scene/cabin-assembled.glb   41.2 MB assembled model
     │  ├─ scene/cabin-assembled.blend 39.6 MB Blender source
     │  └─ scene/cabin-web.glb         3.7 MB web edition
@@ -192,9 +191,8 @@ A longer technical write-up, including the view conventions, prompt anatomy and 
     │  ├─ modeling/E001.md …      one copy-ready modeling prompt per file
     │  └─ imagegen/E001/…         one copy-ready extraction prompt per render
     ├─ docs/
-    │  ├─ overview.html           assembled room: explode, plants, books, i18n
+    │  ├─ overview.html           twelve assemblies: explode, select, swap, i18n
     │  ├─ gallery.html            all 77 source files
-    │  ├─ imagegen.html           the reference wall
     │  ├─ assets/i18n.js          EN / 中文 UI switch
     │  ├─ catalog.md              generated per-asset table
     │  ├─ pipeline.md             technical write-up
@@ -212,7 +210,7 @@ A longer technical write-up, including the view conventions, prompt anatomy and 
 
 Regenerate the generated artifacts from the repository root:
 
-    python3 tools/build_data.py    # catalog.json, docs/catalog.md, split prompts, thumbnails
+    python3 tools/build_data.py    # catalog.json, docs/catalog.md, split prompts
     python3 tools/build_site.py    # docs/assets/catalog.js
     python3 tools/verify.py        # file/link/count integrity check
 

@@ -184,7 +184,6 @@ Blender 文件为 Z 轴向上，单位是米；GLB 按 glTF 规范转为 Y 轴�
     ├─ assets/
     │  ├─ models/E001 … E077/     GLB、BLEND、贴图、五视图接触表
     │  ├─ imagegen-web/E001 …/    302 张 Web 参考渲染
-    │  ├─ thumbs/                 画廊方形缩略图
     │  ├─ scene/cabin-assembled.glb   41.2 MB 组合模型
     │  ├─ scene/cabin-assembled.blend 39.6 MB Blender 源场景
     │  └─ scene/cabin-web.glb         3.7 MB Web 版
@@ -192,9 +191,8 @@ Blender 文件为 Z 轴向上，单位是米；GLB 按 glTF 规范转为 Y 轴�
     │  ├─ modeling/E001.md …      逐件建模提示词
     │  └─ imagegen/E001/…         逐张生图提示词
     ├─ docs/
-    │  ├─ overview.html           组合小屋：拆解、植物、书籍、中英切换
+    │  ├─ overview.html           十二个组合：拆解、选择、同类替换、中英切换
     │  ├─ gallery.html            全部 77 个源文件
-    │  ├─ imagegen.html           参考图墙
     │  ├─ assets/i18n.js          EN / 中文界面切换
     │  ├─ catalog.md              自动生成的逐件目录
     │  ├─ pipeline.md             技术说明
@@ -212,7 +210,7 @@ Blender 文件为 Z 轴向上，单位是米；GLB 按 glTF 规范转为 Y 轴�
 
 在仓库根目录重新生成：
 
-    python3 tools/build_data.py    # catalog.json、docs/catalog.md、拆分提示词、缩略图
+    python3 tools/build_data.py    # catalog.json、docs/catalog.md、拆分提示词
     python3 tools/build_site.py    # docs/assets/catalog.js
     python3 tools/verify.py        # 文件、链接与计数校验
 

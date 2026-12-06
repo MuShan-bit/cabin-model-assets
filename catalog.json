@@ -84,7 +84,6 @@
     "glb": "assets/models/E001/E001.glb",
     "blend": "assets/models/E001/E001.blend",
     "views": "assets/models/E001/E001_views.jpg",
-    "thumb": "assets/thumbs/E001.webp",
     "textures": []
    },
    "glb": {
@@ -158,7 +157,6 @@
     "glb": "assets/models/E002/E002.glb",
     "blend": "assets/models/E002/E002.blend",
     "views": "assets/models/E002/E002_views.jpg",
-    "thumb": "assets/thumbs/E002.webp",
     "textures": []
    },
    "glb": {
@@ -232,7 +230,6 @@
     "glb": "assets/models/E003/E003.glb",
     "blend": "assets/models/E003/E003.blend",
     "views": "assets/models/E003/E003_views.jpg",
-    "thumb": "assets/thumbs/E003.webp",
     "textures": []
    },
    "glb": {
@@ -306,7 +303,6 @@
     "glb": "assets/models/E004/E004.glb",
     "blend": "assets/models/E004/E004.blend",
     "views": "assets/models/E004/E004_views.jpg",
-    "thumb": "assets/thumbs/E004.webp",
     "textures": []
    },
    "glb": {
@@ -380,7 +376,6 @@
     "glb": "assets/models/E005/E005.glb",
     "blend": "assets/models/E005/E005.blend",
     "views": "assets/models/E005/E005_views.jpg",
-    "thumb": "assets/thumbs/E005.webp",
     "textures": []
    },
    "glb": {
@@ -454,7 +449,6 @@
     "glb": "assets/models/E006/E006.glb",
     "blend": "assets/models/E006/E006.blend",
     "views": "assets/models/E006/E006_views.jpg",
-    "thumb": "assets/thumbs/E006.webp",
     "textures": []
    },
    "glb": {
@@ -528,7 +522,6 @@
     "glb": "assets/models/E007/E007.glb",
     "blend": "assets/models/E007/E007.blend",
     "views": "assets/models/E007/E007_views.jpg",
-    "thumb": "assets/thumbs/E007.webp",
     "textures": []
    },
    "glb": {
@@ -602,7 +595,6 @@
     "glb": "assets/models/E008/E008.glb",
     "blend": "assets/models/E008/E008.blend",
     "views": "assets/models/E008/E008_views.jpg",
-    "thumb": "assets/thumbs/E008.webp",
     "textures": []
    },
    "glb": {
@@ -676,7 +668,6 @@
     "glb": "assets/models/E009/E009.glb",
     "blend": "assets/models/E009/E009.blend",
     "views": "assets/models/E009/E009_views.jpg",
-    "thumb": "assets/thumbs/E009.webp",
     "textures": []
    },
    "glb": {
@@ -750,7 +741,6 @@
     "glb": "assets/models/E010/E010.glb",
     "blend": "assets/models/E010/E010.blend",
     "views": "assets/models/E010/E010_views.jpg",
-    "thumb": "assets/thumbs/E010.webp",
     "textures": []
    },
    "glb": {
@@ -824,7 +814,6 @@
     "glb": "assets/models/E011/E011.glb",
     "blend": "assets/models/E011/E011.blend",
     "views": "assets/models/E011/E011_views.jpg",
-    "thumb": "assets/thumbs/E011.webp",
     "textures": []
    },
    "glb": {
@@ -868,7 +857,6 @@
     "glb": "assets/models/E012/E012.glb",
     "blend": "assets/models/E012/E012.blend",
     "views": "assets/models/E012/E012_views.jpg",
-    "thumb": "assets/thumbs/E012.webp",
     "textures": []
    },
    "glb": {
@@ -942,7 +930,6 @@
     "glb": "assets/models/E013/E013.glb",
     "blend": "assets/models/E013/E013.blend",
     "views": "assets/models/E013/E013_views.jpg",
-    "thumb": "assets/thumbs/E013.webp",
     "textures": []
    },
    "glb": {
@@ -1016,7 +1003,6 @@
     "glb": "assets/models/E014/E014.glb",
     "blend": "assets/models/E014/E014.blend",
     "views": "assets/models/E014/E014_views.jpg",
-    "thumb": "assets/thumbs/E014.webp",
     "textures": []
    },
    "glb": {
@@ -1090,7 +1076,6 @@
     "glb": "assets/models/E015/E015.glb",
     "blend": "assets/models/E015/E015.blend",
     "views": "assets/models/E015/E015_views.jpg",
-    "thumb": "assets/thumbs/E015.webp",
     "textures": []
    },
    "glb": {
@@ -1134,7 +1119,6 @@
     "glb": "assets/models/E016/E016.glb",
     "blend": "assets/models/E016/E016.blend",
     "views": "assets/models/E016/E016_views.jpg",
-    "thumb": "assets/thumbs/E016.webp",
     "textures": []
    },
    "glb": {
@@ -1208,7 +1192,6 @@
     "glb": "assets/models/E017/E017.glb",
     "blend": "assets/models/E017/E017.blend",
     "views": "assets/models/E017/E017_views.jpg",
-    "thumb": "assets/thumbs/E017.webp",
     "textures": [
      "assets/models/E017/textures/E017_charcoal_linen.png",
      "assets/models/E017/textures/E017_linen_normal.png"
@@ -1285,7 +1268,6 @@
     "glb": "assets/models/E018/E018.glb",
     "blend": "assets/models/E018/E018.blend",
     "views": "assets/models/E018/E018_views.jpg",
-    "thumb": "assets/thumbs/E018.webp",
     "textures": [
      "assets/models/E018/textures/E018_walnut_long_grain.png"
     ]
@@ -1361,7 +1343,6 @@
     "glb": "assets/models/E019/E019.glb",
     "blend": "assets/models/E019/E019.blend",
     "views": "assets/models/E019/E019_views.jpg",
-    "thumb": "assets/thumbs/E019.webp",
     "textures": [
      "assets/models/E019/textures/E019_Linen_weave_and_gathers.png"
     ]
@@ -1437,7 +1418,6 @@
     "glb": "assets/models/E020/E020.glb",
     "blend": "assets/models/E020/E020.blend",
     "views": "assets/models/E020/E020_views.jpg",
-    "thumb": "assets/thumbs/E020.webp",
     "textures": [
      "assets/models/E020/textures/E020_Linen_weave_and_gathers.png"
     ]
@@ -1513,7 +1493,6 @@
     "glb": "assets/models/E021/E021.glb",
     "blend": "assets/models/E021/E021.blend",
     "views": "assets/models/E021/E021_views.jpg",
-    "thumb": "assets/thumbs/E021.webp",
     "textures": [
      "assets/models/E021/textures/E021_Indigo_marl.png",
      "assets/models/E021/textures/E021_Twill_tangent.png"
@@ -1590,7 +1569,6 @@
     "glb": "assets/models/E022/E022.glb",
     "blend": "assets/models/E022/E022.blend",
     "views": "assets/models/E022/E022_views.jpg",
-    "thumb": "assets/thumbs/E022.webp",
     "textures": [
      "assets/models/E022/textures/E022_bound_weave.jpg",
      "assets/models/E022/textures/E022_fibres_normal.png",
@@ -1668,7 +1646,6 @@
     "glb": "assets/models/E023/E023.glb",
     "blend": "assets/models/E023/E023.blend",
     "views": "assets/models/E023/E023_views.jpg",
-    "thumb": "assets/thumbs/E023.webp",
     "textures": [
      "assets/models/E023/textures/E023_oiled_wood.jpg"
     ]
@@ -1744,7 +1721,6 @@
     "glb": "assets/models/E024/E024.glb",
     "blend": "assets/models/E024/E024.blend",
     "views": "assets/models/E024/E024_views.jpg",
-    "thumb": "assets/thumbs/E024.webp",
     "textures": [
      "assets/models/E024/textures/E024_espresso_wood.jpg",
      "assets/models/E024/textures/E024_oiled_wood.jpg"
@@ -1821,7 +1797,6 @@
     "glb": "assets/models/E025/E025.glb",
     "blend": "assets/models/E025/E025.blend",
     "views": "assets/models/E025/E025_views.jpg",
-    "thumb": "assets/thumbs/E025.webp",
     "textures": [
      "assets/models/E025/textures/Back_shell.png",
      "assets/models/E025/textures/Headrest_rear.png",
@@ -1899,7 +1874,6 @@
     "glb": "assets/models/E026/E026.glb",
     "blend": "assets/models/E026/E026.blend",
     "views": "assets/models/E026/E026_views.jpg",
-    "thumb": "assets/thumbs/E026.webp",
     "textures": [
      "assets/models/E026/textures/E026_19-36.png"
     ]
@@ -1975,7 +1949,6 @@
     "glb": "assets/models/E027/E027.glb",
     "blend": "assets/models/E027/E027.blend",
     "views": "assets/models/E027/E027_views.jpg",
-    "thumb": "assets/thumbs/E027.webp",
     "textures": []
    },
    "glb": {
@@ -2049,7 +2022,6 @@
     "glb": "assets/models/E028/E028.glb",
     "blend": "assets/models/E028/E028.blend",
     "views": "assets/models/E028/E028_views.jpg",
-    "thumb": "assets/thumbs/E028.webp",
     "textures": [
      "assets/models/E028/textures/E028_OpalEmission.png",
      "assets/models/E028/textures/E028_Walnut.png"
@@ -2126,7 +2098,6 @@
     "glb": "assets/models/E029/E029.glb",
     "blend": "assets/models/E029/E029.blend",
     "views": "assets/models/E029/E029_views.jpg",
-    "thumb": "assets/thumbs/E029.webp",
     "textures": []
    },
    "glb": {
@@ -2200,7 +2171,6 @@
     "glb": "assets/models/E030/E030.glb",
     "blend": "assets/models/E030/E030.blend",
     "views": "assets/models/E030/E030_views.jpg",
-    "thumb": "assets/thumbs/E030.webp",
     "textures": [
      "assets/models/E030/textures/E030_KeyLegends.png"
     ]
@@ -2276,7 +2246,6 @@
     "glb": "assets/models/E031/E031.glb",
     "blend": "assets/models/E031/E031.blend",
     "views": "assets/models/E031/E031_views.jpg",
-    "thumb": "assets/thumbs/E031.webp",
     "textures": [
      "assets/models/E031/textures/E031_WheelTread.png"
     ]
@@ -2352,7 +2321,6 @@
     "glb": "assets/models/E032/E032.glb",
     "blend": "assets/models/E032/E032.blend",
     "views": "assets/models/E032/E032_views.jpg",
-    "thumb": "assets/thumbs/E032.webp",
     "textures": [
      "assets/models/E032/textures/E032_charcoal_weave.jpg",
      "assets/models/E032/textures/E032_weave_normal.png"
@@ -2429,7 +2397,6 @@
     "glb": "assets/models/E033/E033.glb",
     "blend": "assets/models/E033/E033.blend",
     "views": "assets/models/E033/E033_views.jpg",
-    "thumb": "assets/thumbs/E033.webp",
     "textures": [
      "assets/models/E033/textures/E033_Intake_Color.png",
      "assets/models/E033/textures/E033_Intake_Normal.png",
@@ -2508,7 +2475,6 @@
     "glb": "assets/models/E034/E034.glb",
     "blend": "assets/models/E034/E034.blend",
     "views": "assets/models/E034/E034_views.jpg",
-    "thumb": "assets/thumbs/E034.webp",
     "textures": [
      "assets/models/E034/textures/E034_Backboard.png",
      "assets/models/E034/textures/E034_SunsetCity.png",
@@ -2586,7 +2552,6 @@
     "glb": "assets/models/E035/E035.glb",
     "blend": "assets/models/E035/E035.blend",
     "views": "assets/models/E035/E035_views.jpg",
-    "thumb": "assets/thumbs/E035.webp",
     "textures": [
      "assets/models/E035/textures/E035_UmberPowderCoat.png"
     ]
@@ -2662,7 +2627,6 @@
     "glb": "assets/models/E036/E036.glb",
     "blend": "assets/models/E036/E036.blend",
     "views": "assets/models/E036/E036_views.jpg",
-    "thumb": "assets/thumbs/E036.webp",
     "textures": [
      "assets/models/E036/textures/E036_CushionGrain_normal.png",
      "assets/models/E036/textures/E036_CushionLeather.png",
@@ -2741,7 +2705,6 @@
     "glb": "assets/models/E037/E037.glb",
     "blend": "assets/models/E037/E037.blend",
     "views": "assets/models/E037/E037_views.jpg",
-    "thumb": "assets/thumbs/E037.webp",
     "textures": [
      "assets/models/E037/textures/E037_pothos_blades.png"
     ]
@@ -2817,7 +2780,6 @@
     "glb": "assets/models/E038/E038.glb",
     "blend": "assets/models/E038/E038.blend",
     "views": "assets/models/E038/E038_views.jpg",
-    "thumb": "assets/thumbs/E038.webp",
     "textures": [
      "assets/models/E038/textures/E038_potting_mix.png",
      "assets/models/E038/textures/E038_warm_stoneware.png"
@@ -2894,7 +2856,6 @@
     "glb": "assets/models/E039/E039.glb",
     "blend": "assets/models/E039/E039.blend",
     "views": "assets/models/E039/E039_views.jpg",
-    "thumb": "assets/thumbs/E039.webp",
     "textures": [
      "assets/models/E039/textures/E039_Bookcase_Leaf.png"
     ]
@@ -2970,7 +2931,6 @@
     "glb": "assets/models/E040/E040.glb",
     "blend": "assets/models/E040/E040.blend",
     "views": "assets/models/E040/E040_views.jpg",
-    "thumb": "assets/thumbs/E040.webp",
     "textures": [
      "assets/models/E040/textures/E040_GraphiteStoneware.png",
      "assets/models/E040/textures/E040_PottingMix.png"
@@ -3047,7 +3007,6 @@
     "glb": "assets/models/E041/E041.glb",
     "blend": "assets/models/E041/E041.blend",
     "views": "assets/models/E041/E041_views.jpg",
-    "thumb": "assets/thumbs/E041.webp",
     "textures": [
      "assets/models/E041/textures/E041_Leaf_blades.png"
     ]
@@ -3123,7 +3082,6 @@
     "glb": "assets/models/E042/E042.glb",
     "blend": "assets/models/E042/E042.blend",
     "views": "assets/models/E042/E042_views.jpg",
-    "thumb": "assets/thumbs/E042.webp",
     "textures": [
      "assets/models/E042/textures/E042_Potting_soil.png",
      "assets/models/E042/textures/E042_Satin_ceramic.png"
@@ -3200,7 +3158,6 @@
     "glb": "assets/models/E043/E043.glb",
     "blend": "assets/models/E043/E043.blend",
     "views": "assets/models/E043/E043_views.jpg",
-    "thumb": "assets/thumbs/E043.webp",
     "textures": [
      "assets/models/E043/textures/E043_OatKraft.png"
     ]
@@ -3276,7 +3233,6 @@
     "glb": "assets/models/E044/E044.glb",
     "blend": "assets/models/E044/E044.blend",
     "views": "assets/models/E044/E044_views.jpg",
-    "thumb": "assets/thumbs/E044.webp",
     "textures": [
      "assets/models/E044/textures/E044_bookcloth_normal.png",
      "assets/models/E044/textures/E044_taupe_bookcloth.png"
@@ -3353,7 +3309,6 @@
     "glb": "assets/models/E045/E045.glb",
     "blend": "assets/models/E045/E045.blend",
     "views": "assets/models/E045/E045_views.jpg",
-    "thumb": "assets/thumbs/E045.webp",
     "textures": [
      "assets/models/E045/textures/E045_Cover_stock.jpg",
      "assets/models/E045/textures/E045_Leaf_edges.png",
@@ -3431,7 +3386,6 @@
     "glb": "assets/models/E046/E046.glb",
     "blend": "assets/models/E046/E046.blend",
     "views": "assets/models/E046/E046_views.jpg",
-    "thumb": "assets/thumbs/E046.webp",
     "textures": [
      "assets/models/E046/textures/E046_Cover_stock.jpg",
      "assets/models/E046/textures/E046_Leaf_edges.png",
@@ -3509,7 +3463,6 @@
     "glb": "assets/models/E047/E047.glb",
     "blend": "assets/models/E047/E047.blend",
     "views": "assets/models/E047/E047_views.jpg",
-    "thumb": "assets/thumbs/E047.webp",
     "textures": [
      "assets/models/E047/textures/E047_Cap.png",
      "assets/models/E047/textures/E047_Cap_normal.png",
@@ -3587,7 +3540,6 @@
     "glb": "assets/models/E048/E048.glb",
     "blend": "assets/models/E048/E048.blend",
     "views": "assets/models/E048/E048_views.jpg",
-    "thumb": "assets/thumbs/E048.webp",
     "textures": [
      "assets/models/E048/textures/E048_Cap.png",
      "assets/models/E048/textures/E048_Cap_normal.png",
@@ -3665,7 +3617,6 @@
     "glb": "assets/models/E049/E049.glb",
     "blend": "assets/models/E049/E049.blend",
     "views": "assets/models/E049/E049_views.jpg",
-    "thumb": "assets/thumbs/E049.webp",
     "textures": [
      "assets/models/E049/textures/E049_Cap.png",
      "assets/models/E049/textures/E049_Cap_normal.png",
@@ -3743,7 +3694,6 @@
     "glb": "assets/models/E050/E050.glb",
     "blend": "assets/models/E050/E050.blend",
     "views": "assets/models/E050/E050_views.jpg",
-    "thumb": "assets/thumbs/E050.webp",
     "textures": [
      "assets/models/E050/textures/E050_Cap.png",
      "assets/models/E050/textures/E050_Cap_normal.png",
@@ -3821,7 +3771,6 @@
     "glb": "assets/models/E051/E051.glb",
     "blend": "assets/models/E051/E051.blend",
     "views": "assets/models/E051/E051_views.jpg",
-    "thumb": "assets/thumbs/E051.webp",
     "textures": [
      "assets/models/E051/textures/E051_Cap.png",
      "assets/models/E051/textures/E051_Cap_normal.png",
@@ -3899,7 +3848,6 @@
     "glb": "assets/models/E052/E052.glb",
     "blend": "assets/models/E052/E052.blend",
     "views": "assets/models/E052/E052_views.jpg",
-    "thumb": "assets/thumbs/E052.webp",
     "textures": []
    },
    "glb": {
@@ -3973,7 +3921,6 @@
     "glb": "assets/models/E053/E053.glb",
     "blend": "assets/models/E053/E053.blend",
     "views": "assets/models/E053/E053_views.jpg",
-    "thumb": "assets/thumbs/E053.webp",
     "textures": [
      "assets/models/E053/textures/E053_binding_basecolor.png"
     ]
@@ -4049,7 +3996,6 @@
     "glb": "assets/models/E054/E054.glb",
     "blend": "assets/models/E054/E054.blend",
     "views": "assets/models/E054/E054_views.jpg",
-    "thumb": "assets/thumbs/E054.webp",
     "textures": [
      "assets/models/E054/textures/E054_binding_basecolor.png"
     ]
@@ -4125,7 +4071,6 @@
     "glb": "assets/models/E055/E055.glb",
     "blend": "assets/models/E055/E055.blend",
     "views": "assets/models/E055/E055_views.jpg",
-    "thumb": "assets/thumbs/E055.webp",
     "textures": [
      "assets/models/E055/textures/E055_binding_basecolor.png"
     ]
@@ -4201,7 +4146,6 @@
     "glb": "assets/models/E056/E056.glb",
     "blend": "assets/models/E056/E056.blend",
     "views": "assets/models/E056/E056_views.jpg",
-    "thumb": "assets/thumbs/E056.webp",
     "textures": [
      "assets/models/E056/textures/E056_binding_basecolor.png"
     ]
@@ -4277,7 +4221,6 @@
     "glb": "assets/models/E057/E057.glb",
     "blend": "assets/models/E057/E057.blend",
     "views": "assets/models/E057/E057_views.jpg",
-    "thumb": "assets/thumbs/E057.webp",
     "textures": [
      "assets/models/E057/textures/E057_binding_basecolor.png"
     ]
@@ -4353,7 +4296,6 @@
     "glb": "assets/models/E058/E058.glb",
     "blend": "assets/models/E058/E058.blend",
     "views": "assets/models/E058/E058_views.jpg",
-    "thumb": "assets/thumbs/E058.webp",
     "textures": [
      "assets/models/E058/textures/E058_binding_basecolor.png"
     ]
@@ -4429,7 +4371,6 @@
     "glb": "assets/models/E059/E059.glb",
     "blend": "assets/models/E059/E059.blend",
     "views": "assets/models/E059/E059_views.jpg",
-    "thumb": "assets/thumbs/E059.webp",
     "textures": [
      "assets/models/E059/textures/E059_binding_basecolor.png"
     ]
@@ -4505,7 +4446,6 @@
     "glb": "assets/models/E060/E060.glb",
     "blend": "assets/models/E060/E060.blend",
     "views": "assets/models/E060/E060_views.jpg",
-    "thumb": "assets/thumbs/E060.webp",
     "textures": [
      "assets/models/E060/textures/E060_binding_basecolor.png"
     ]
@@ -4581,7 +4521,6 @@
     "glb": "assets/models/E061/E061.glb",
     "blend": "assets/models/E061/E061.blend",
     "views": "assets/models/E061/E061_views.jpg",
-    "thumb": "assets/thumbs/E061.webp",
     "textures": [
      "assets/models/E061/textures/E061_binding_basecolor.png"
     ]
@@ -4657,7 +4596,6 @@
     "glb": "assets/models/E062/E062.glb",
     "blend": "assets/models/E062/E062.blend",
     "views": "assets/models/E062/E062_views.jpg",
-    "thumb": "assets/thumbs/E062.webp",
     "textures": [
      "assets/models/E062/textures/E062_binding_basecolor.png"
     ]
@@ -4733,7 +4671,6 @@
     "glb": "assets/models/E063/E063.glb",
     "blend": "assets/models/E063/E063.blend",
     "views": "assets/models/E063/E063_views.jpg",
-    "thumb": "assets/thumbs/E063.webp",
     "textures": [
      "assets/models/E063/textures/E063_binding_basecolor.png"
     ]
@@ -4809,7 +4746,6 @@
     "glb": "assets/models/E064/E064.glb",
     "blend": "assets/models/E064/E064.blend",
     "views": "assets/models/E064/E064_views.jpg",
-    "thumb": "assets/thumbs/E064.webp",
     "textures": [
      "assets/models/E064/textures/E064_binding_basecolor.png"
     ]
@@ -4885,7 +4821,6 @@
     "glb": "assets/models/E065/E065.glb",
     "blend": "assets/models/E065/E065.blend",
     "views": "assets/models/E065/E065_views.jpg",
-    "thumb": "assets/thumbs/E065.webp",
     "textures": [
      "assets/models/E065/textures/E065_binding_basecolor.png"
     ]
@@ -4961,7 +4896,6 @@
     "glb": "assets/models/E066/E066.glb",
     "blend": "assets/models/E066/E066.blend",
     "views": "assets/models/E066/E066_views.jpg",
-    "thumb": "assets/thumbs/E066.webp",
     "textures": [
      "assets/models/E066/textures/E066_binding_basecolor.png"
     ]
@@ -5037,7 +4971,6 @@
     "glb": "assets/models/E067/E067.glb",
     "blend": "assets/models/E067/E067.blend",
     "views": "assets/models/E067/E067_views.jpg",
-    "thumb": "assets/thumbs/E067.webp",
     "textures": [
      "assets/models/E067/textures/E067_binding_basecolor.png"
     ]
@@ -5113,7 +5046,6 @@
     "glb": "assets/models/E068/E068.glb",
     "blend": "assets/models/E068/E068.blend",
     "views": "assets/models/E068/E068_views.jpg",
-    "thumb": "assets/thumbs/E068.webp",
     "textures": [
      "assets/models/E068/textures/E068_binding_basecolor.png"
     ]
@@ -5189,7 +5121,6 @@
     "glb": "assets/models/E069/E069.glb",
     "blend": "assets/models/E069/E069.blend",
     "views": "assets/models/E069/E069_views.jpg",
-    "thumb": "assets/thumbs/E069.webp",
     "textures": [
      "assets/models/E069/textures/E069_binding_basecolor.png"
     ]
@@ -5265,7 +5196,6 @@
     "glb": "assets/models/E070/E070.glb",
     "blend": "assets/models/E070/E070.blend",
     "views": "assets/models/E070/E070_views.jpg",
-    "thumb": "assets/thumbs/E070.webp",
     "textures": [
      "assets/models/E070/textures/E070_binding_basecolor.png"
     ]
@@ -5341,7 +5271,6 @@
     "glb": "assets/models/E071/E071.glb",
     "blend": "assets/models/E071/E071.blend",
     "views": "assets/models/E071/E071_views.jpg",
-    "thumb": "assets/thumbs/E071.webp",
     "textures": [
      "assets/models/E071/textures/E071_binding_basecolor.png"
     ]
@@ -5417,7 +5346,6 @@
     "glb": "assets/models/E072/E072.glb",
     "blend": "assets/models/E072/E072.blend",
     "views": "assets/models/E072/E072_views.jpg",
-    "thumb": "assets/thumbs/E072.webp",
     "textures": [
      "assets/models/E072/textures/E072_binding_basecolor.png"
     ]
@@ -5493,7 +5421,6 @@
     "glb": "assets/models/E073/E073.glb",
     "blend": "assets/models/E073/E073.blend",
     "views": "assets/models/E073/E073_views.jpg",
-    "thumb": "assets/thumbs/E073.webp",
     "textures": [
      "assets/models/E073/textures/E073_binding_basecolor.png"
     ]
@@ -5569,7 +5496,6 @@
     "glb": "assets/models/E074/E074.glb",
     "blend": "assets/models/E074/E074.blend",
     "views": "assets/models/E074/E074_views.jpg",
-    "thumb": "assets/thumbs/E074.webp",
     "textures": [
      "assets/models/E074/textures/E074_binding_basecolor.png"
     ]
@@ -5645,7 +5571,6 @@
     "glb": "assets/models/E075/E075.glb",
     "blend": "assets/models/E075/E075.blend",
     "views": "assets/models/E075/E075_views.jpg",
-    "thumb": "assets/thumbs/E075.webp",
     "textures": [
      "assets/models/E075/textures/E075_binding_basecolor.png"
     ]
@@ -5721,7 +5646,6 @@
     "glb": "assets/models/E076/E076.glb",
     "blend": "assets/models/E076/E076.blend",
     "views": "assets/models/E076/E076_views.jpg",
-    "thumb": "assets/thumbs/E076.webp",
     "textures": [
      "assets/models/E076/textures/E076_binding_basecolor.png"
     ]
@@ -5797,7 +5721,6 @@
     "glb": "assets/models/E077/E077.glb",
     "blend": "assets/models/E077/E077.blend",
     "views": "assets/models/E077/E077_views.jpg",
-    "thumb": "assets/thumbs/E077.webp",
     "textures": [
      "assets/models/E077/textures/E077_binding_basecolor.png"
     ]

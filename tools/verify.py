@@ -30,7 +30,7 @@ for a in assets:
     if a["id"] in seen:
         errors.append(f"duplicate asset {a['id']}")
     seen.add(a["id"])
-    for key in ("glb", "blend", "views", "thumb"):
+    for key in ("glb", "blend", "views"):
         need(a["files"][key], f"{a['id']} {key}")
     need(a["prompt"], f"{a['id']} prompt")
     if not a["glb"].get("bytes"):
@@ -74,7 +74,7 @@ else:
     if scene["triangles"] != stats["triangles"]:
         errors.append("assembled scene triangle count does not match the set")
 for rel in ("docs/catalog.md", "docs/assets/catalog.js", "docs/gallery.html",
-            "docs/overview.html", "docs/imagegen.html", "docs/pipeline.md",
+            "docs/overview.html", "docs/pipeline.md",
             "README.md", "README.zh-CN.md", "NOTICE.md", "LICENSE", "LICENSE-MIT"):
     need(rel)
 

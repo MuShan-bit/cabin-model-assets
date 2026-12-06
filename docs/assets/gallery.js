@@ -39,6 +39,17 @@
     i.decoding = "async";
     return i;
   }
+  function previewSource(a) {
+    var sources = a.sources || [];
+    for (var i = 0; i < sources.length; i += 1) {
+      if (sources[i].view === "source") return sources[i];
+    }
+    return sources[0] || null;
+  }
+  function previewImage(a) {
+    var source = previewSource(a);
+    return source ? ROOT + source.image : "";
+  }
   function pct(v) { return v.toLocaleString("en-US"); }
   function fmtBytes(n) {
     if (!n) return "—";
@@ -103,7 +114,8 @@
     b.setAttribute("aria-label", a.id + " " + a.name + " — open 3D preview and prompt");
 
     var thumb = el("div", "thumb");
-    var im = img(ROOT + a.files.thumb, a.name + " preview", 600, 600);
+    var source = previewSource(a);
+    var im = img(previewImage(a), a.name + " preview", source ? source.w : 720, source ? source.h : 480);
     thumb.appendChild(im);
     thumb.appendChild(el("span", "badge", a.id));
 
@@ -256,7 +268,6 @@
 
     var refs = document.getElementById("m-refs");
     refs.innerHTML = "";
-    document.getElementById("m-all-refs").style.display = a.sources.length ? "" : "none";
     if (!a.sources.length) {
       refs.appendChild(el("p", "refs-note", t("No extraction renders were produced for this asset. Its modeling prompt and rendered 5-view sheet are still included.")));
     }
@@ -278,14 +289,12 @@
       });
       refs.appendChild(link);
     });
-    document.getElementById("m-all-refs").href = "imagegen.html#asset-" + a.id;
-
     promptBox.classList.add("loading");
     promptEl.textContent = t("Loading prompt…");
     promptFile.href = ROOT + a.prompt;
     loadPrompt(a);
 
-    viewer.setAttribute("poster", ROOT + a.files.views);
+    viewer.setAttribute("poster", previewImage(a));
     viewer.setAttribute("alt", a.name + " 3D preview");
     viewer.setAttribute("src", ROOT + a.files.glb);
     loader.style.display = "";

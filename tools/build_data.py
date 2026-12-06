@@ -202,14 +202,11 @@ def main():
         glb = ROOT / "assets" / "models" / aid / f"{aid}.glb"
         blend = ROOT / "assets" / "models" / aid / f"{aid}.blend"
         views = ROOT / "assets" / "models" / aid / f"{aid}_views.jpg"
-        thumb = ROOT / "assets" / "thumbs" / f"{aid}.webp"
         textures = sorted(p.name for p in (ROOT / "assets" / "models" / aid / "textures").glob("*")) if (ROOT / "assets" / "models" / aid / "textures").is_dir() else []
         total_textures += len(textures)
         for p in (glb, blend, views):
             if not p.exists():
                 missing.append(str(p.relative_to(ROOT)))
-            elif not thumb.exists():
-                missing.append(str(thumb.relative_to(ROOT)))
         info = glb_info(glb) if glb.exists() else {}
         total_tris += info.get("tris", 0)
         total_budget += b["budget"]
@@ -239,7 +236,6 @@ def main():
                 "glb": f"assets/models/{aid}/{aid}.glb",
                 "blend": f"assets/models/{aid}/{aid}.blend",
                 "views": f"assets/models/{aid}/{aid}_views.jpg",
-                "thumb": f"assets/thumbs/{aid}.webp",
                 "textures": [f"assets/models/{aid}/textures/{t}" for t in textures],
             },
             "glb": {k: info.get(k) for k in ("bytes","meshes","nodes","materials","images","animations","skins","generator")},

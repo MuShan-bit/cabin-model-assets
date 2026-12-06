@@ -18,58 +18,19 @@ function assetName(asset) {
 function assetCategory(asset) {
   return lang() === "zh" ? asset.category_zh : asset.category_en;
 }
-function thumb(asset) {
-  return asset && asset.files ? "../" + asset.files.thumb : "";
+function sourceList(asset) {
+  return asset && asset.sources ? asset.sources : [];
 }
 
-/* ------------------------------------------------------------ hero */
-(function hero() {
-  const link = document.querySelector("[data-cabin-link]");
-  if (!link) return;
-  const target = link.getAttribute("href");
-  link.addEventListener("click", function (e) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.location.href = target;
-      return;
-    }
-    const img = link.querySelector("img");
-    if (!img) {
-      window.location.href = target;
-      return;
-    }
-    const rect = img.getBoundingClientRect();
-    const overlay = document.createElement("div");
-    overlay.className = "expand-overlay";
-    const clone = img.cloneNode(false);
-    clone.className = "expand-img";
-    clone.removeAttribute("data-parallax");
-    clone.style.left = rect.left + "px";
-    clone.style.top = rect.top + "px";
-    clone.style.width = rect.width + "px";
-    clone.style.height = rect.height + "px";
-    const label = document.createElement("span");
-    label.className = "expand-label";
-    label.textContent = t("Step inside the cabin");
-    overlay.appendChild(clone);
-    overlay.appendChild(label);
-    document.body.appendChild(overlay);
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        overlay.classList.add("go");
-        clone.style.left = "0px";
-        clone.style.top = "0px";
-        clone.style.width = "100vw";
-        clone.style.height = "100vh";
-        clone.style.borderRadius = "0px";
-      });
-    });
-    setTimeout(function () {
-      window.location.href = target;
-    }, 720);
-  });
-})();
+function sourceImage(asset) {
+  const sources = sourceList(asset);
+  const source = sources.find(function (item) { return item.view === "source"; }) || sources[0];
+  return source ? "../" + source.image : "";
+}
+
+function viewLabel(source) {
+  return lang() === "zh" ? (source.label || source.view) : (source.view_en || source.view);
+}
 
 /* ------------------------------------------------------------ grid */
 const grid = document.getElementById("assembly-grid");
@@ -88,7 +49,7 @@ function renderGrid() {
     const media = document.createElement("span");
     media.className = "assembly-img";
     const image = document.createElement("img");
-    image.src = combo.image ? combo.image : (cover ? "../" + cover.files.thumb : "");
+    image.src = combo.image ? combo.image : sourceImage(cover);
     image.width = combo.image ? 1200 : 600;
     image.height = combo.image ? 900 : 600;
     image.alt = "";
@@ -150,6 +111,12 @@ const clearButton = document.getElementById("combo-clear");
 const swapBlock = document.getElementById("combo-swap-block");
 const swapCount = document.getElementById("swap-count");
 const swapGrid = document.getElementById("swap-grid");
+const browseEl = document.getElementById("combo-browse");
+const previewImg = document.getElementById("combo-preview-img");
+const viewsEl = document.getElementById("combo-views");
+const promptEl = document.getElementById("combo-prompt");
+const promptBox = document.getElementById("combo-prompt-box");
+const copyButton = document.getElementById("combo-copy");
 
 let currentCombo = null;
 let currentAssets = [];
@@ -160,6 +127,9 @@ let viewerPromise = null;
 let openToken = 0;
 let exploded = false;
 let blindsOpen = true;
+let activeView = 0;
+let promptToken = 0;
+const promptCache = {};
 
 function showLoader() {
   loaderEl.style.display = "";
@@ -192,7 +162,7 @@ function renderParts() {
       button.dataset.index = String(entry.index);
       button.setAttribute("aria-pressed", entry.index === selectedIndex ? "true" : "false");
       const image = document.createElement("img");
-      image.src = thumb(entry.asset);
+      image.src = sourceImage(entry.asset);
       image.alt = "";
       image.loading = "lazy";
       image.decoding = "async";
@@ -205,18 +175,47 @@ function renderParts() {
   }
 }
 
-function renderSelected() {
-  const asset = selectedIndex >= 0 ? assetsById.get(currentAssets[selectedIndex]) : null;
-  if (!asset) {
-    selectedEl.hidden = true;
-    selectedIndex = -1;
-    swapGrid.textContent = "";
+function setPreview(asset, index) {
+  const sources = sourceList(asset);
+  const source = sources[index] || sources[0];
+  if (!source) {
+    previewImg.removeAttribute("src");
     return;
   }
-  selectedEl.hidden = false;
-  selectedThumb.src = thumb(asset);
-  selectedName.textContent = assetName(asset);
-  selectedMeta.textContent = assetCategory(asset) + " · " + asset.tris + " " + t("triangles");
+  activeView = sources.indexOf(source);
+  previewImg.src = "../" + source.image;
+  previewImg.alt = assetName(asset) + " · " + viewLabel(source);
+  Array.prototype.forEach.call(viewsEl.children, function (button, buttonIndex) {
+    button.classList.toggle("is-active", buttonIndex === activeView);
+    button.setAttribute("aria-pressed", buttonIndex === activeView ? "true" : "false");
+  });
+}
+
+function renderViews(asset) {
+  const sources = sourceList(asset);
+  viewsEl.textContent = "";
+  viewsEl.hidden = sources.length < 2;
+  activeView = Math.max(0, sources.findIndex(function (source) { return source.view === "source"; }));
+  for (const source of sources) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "view-item";
+    button.dataset.view = String(sources.indexOf(source));
+    button.setAttribute("aria-pressed", "false");
+    const image = document.createElement("img");
+    image.src = "../" + source.image;
+    image.alt = "";
+    image.loading = "eager";
+    image.decoding = "async";
+    const label = document.createElement("span");
+    label.textContent = viewLabel(source);
+    button.append(image, label);
+    viewsEl.appendChild(button);
+  }
+  setPreview(asset, activeView);
+}
+
+function renderSwap(asset) {
   const candidates = swapCandidates(asset.id)
     .filter((id) => id !== asset.id)
     .map((id) => assetsById.get(id))
@@ -230,7 +229,7 @@ function renderSelected() {
     button.className = "swap-item";
     button.dataset.asset = candidate.id;
     const image = document.createElement("img");
-    image.src = thumb(candidate);
+    image.src = sourceImage(candidate);
     image.alt = "";
     image.loading = "eager";
     image.decoding = "async";
@@ -239,6 +238,65 @@ function renderSelected() {
     button.append(image, name);
     swapGrid.appendChild(button);
   }
+}
+
+function currentAsset() {
+  return selectedIndex >= 0 ? assetsById.get(currentAssets[selectedIndex]) : null;
+}
+
+function loadPrompt(asset) {
+  const token = ++promptToken;
+  if (promptCache[asset.id]) {
+    promptEl.textContent = promptCache[asset.id];
+    promptBox.classList.remove("loading");
+    return;
+  }
+  promptBox.classList.add("loading");
+  promptEl.textContent = t("Loading prompt…");
+  fetch("../" + asset.prompt)
+    .then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.text();
+    })
+    .then(function (text) {
+      promptCache[asset.id] = text;
+      if (token !== promptToken) return;
+      const active = currentAsset();
+      if (!active || active.id !== asset.id) return;
+      promptEl.textContent = text;
+      promptBox.classList.remove("loading");
+    })
+    .catch(function () {
+      if (token !== promptToken) return;
+      const active = currentAsset();
+      if (!active || active.id !== asset.id) return;
+      promptEl.textContent = t("Could not load the prompt here.");
+      promptBox.classList.remove("loading");
+    });
+}
+
+function renderSelected() {
+  const asset = currentAsset();
+  if (!asset) {
+    selectedEl.hidden = true;
+    selectedIndex = -1;
+    swapGrid.textContent = "";
+    viewsEl.textContent = "";
+    previewImg.removeAttribute("src");
+    promptToken += 1;
+    infoEl.classList.remove("is-detail");
+    browseEl.hidden = false;
+    return;
+  }
+  selectedEl.hidden = false;
+  infoEl.classList.add("is-detail");
+  browseEl.hidden = true;
+  selectedThumb.src = sourceImage(asset);
+  selectedName.textContent = assetName(asset);
+  selectedMeta.textContent = assetCategory(asset) + " · " + asset.tris + " " + t("triangles");
+  renderViews(asset);
+  renderSwap(asset);
+  loadPrompt(asset);
 }
 
 function updateBlinds() {
@@ -276,7 +334,6 @@ function selectPart(index) {
   renderParts();
   renderSelected();
   if (viewer) viewer.select(index);
-  if (infoEl) infoEl.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function clearSelection() {
@@ -413,6 +470,39 @@ if (modal) {
     });
   }
   if (clearButton) clearButton.addEventListener("click", clearSelection);
+  if (viewsEl) {
+    viewsEl.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-view]");
+      const asset = currentAsset();
+      if (!button || !asset) return;
+      setPreview(asset, Number(button.dataset.view));
+    });
+  }
+  if (copyButton) {
+    copyButton.addEventListener("click", function () {
+      const text = promptEl.textContent || "";
+      const button = this;
+      function done() {
+        button.textContent = t("Copied");
+        setTimeout(function () { button.textContent = t("Copy"); }, 1400);
+      }
+      function fallbackCopy() {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); done(); } catch (error) { /* noop */ }
+        document.body.removeChild(area);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    });
+  }
   if (partsEl) {
     partsEl.addEventListener("click", function (event) {
       const button = event.target.closest("[data-index]");

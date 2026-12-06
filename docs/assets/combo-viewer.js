@@ -196,8 +196,17 @@ function loadAssets() {
 }
 
 function cloneMaterial(material) {
-  if (Array.isArray(material)) return material.map(function (item) { return item.clone(); });
-  return material ? material.clone() : material;
+  const source = Array.isArray(material) ? material : [material];
+  const cloned = source.map(function (item) {
+    if (!item) return item;
+    const copy = item.clone();
+    // The web export bakes room-scale AO; keep standalone previews free of carried shadows.
+    copy.aoMap = null;
+    copy.aoMapIntensity = 0;
+    copy.needsUpdate = true;
+    return copy;
+  });
+  return Array.isArray(material) ? cloned : cloned[0];
 }
 
 function createHolder(entry, targetMatrix) {

@@ -120,7 +120,7 @@ The assembled model is best for viewing, staging and quick integration. Use the 
     python3 tools/build_site.py
     python3 tools/verify.py
 
-Requirements: Python 3.10+, Pillow. The scripts operate on the published asset tree and regenerate the manifest, catalog table, split prompt files, thumbnails and web payload.
+Requirements: Python 3.10+, Pillow. The scripts operate on the published asset tree and regenerate the manifest, catalog table, split prompt files and web payload.
 
 ### Rebuilding from scratch
 
@@ -152,7 +152,6 @@ No private service, account or dataset is required. The main cost is iteration t
     assets/imagegen-web/E025/…webp         web reference renders
     prompts/modeling/E025.md               copy-ready modeling prompt
     prompts/imagegen/E025/…md              copy-ready extraction prompt
-    assets/thumbs/E025.webp                square gallery thumbnail
     assets/scene/cabin-assembled.glb        assembled model, 41.2 MB
     assets/scene/cabin-assembled.blend      assembled Blender source, 39.6 MB
     assets/scene/cabin-web.glb              lightweight web edition, 3.7 MB

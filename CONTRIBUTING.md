@@ -24,7 +24,7 @@ From the repository root:
     python3 tools/build_site.py
     python3 tools/verify.py
 
-<code>build_data.py</code> rewrites <code>catalog.json</code>, <code>docs/catalog.md</code>, the per-request prompt files and gallery thumbnails. <code>build_site.py</code> regenerates <code>docs/assets/catalog.js</code>. Do not hand-edit generated files.
+<code>build_data.py</code> rewrites <code>catalog.json</code>, <code>docs/catalog.md</code>, and the per-request prompt files. <code>build_site.py</code> regenerates <code>docs/assets/catalog.js</code>. Do not hand-edit generated files.
 
 ## Licensing of contributions
 

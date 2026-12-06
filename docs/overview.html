@@ -31,7 +31,6 @@
     <nav class="nav" aria-label="Primary">
       <a href="#assemblies" data-i18n="Assemblies">Assemblies</a>
       <a href="gallery.html" data-i18n="Files">Files</a>
-      <a href="imagegen.html" data-i18n="Renders">Renders</a>
       <a href="https://mushan-bit.github.io/cabin/" target="_blank" rel="noopener"><span data-i18n="Showcase">Showcase</span> ↗</a>
       <a class="gh" href="https://github.com/MuShan-bit/cabin-77">GitHub ↗</a>
       <button class="lang-toggle" type="button" data-lang-toggle>中文</button>
@@ -46,7 +45,7 @@
         <h1 data-i18n="The cabin asset library">The cabin asset library</h1>
         <p class="lede" data-i18n="77 source models, plus a reusable way to recombine them.">77 source models, plus a reusable way to recombine them.</p>
       </div>
-      <a class="hero-link" href="https://mushan-bit.github.io/cabin/" data-cabin-link aria-label="Open the cabin experience">
+      <a class="hero-link" href="https://mushan-bit.github.io/cabin/" target="_blank" rel="noopener" aria-label="Open the cabin experience">
         <figure class="hero-frame" style="margin:0">
           <img src="media/hero.jpg" width="1536" height="1024" alt="The assembled Cabin 77 room." data-parallax="14">
         </figure>
@@ -100,7 +99,7 @@
     </div>
     <div class="footer-links">
       <div><b data-i18n="Library">Library</b><a href="#assemblies" data-i18n="Assemblies">Assemblies</a><a href="https://mushan-bit.github.io/cabin/" target="_blank" rel="noopener" data-i18n="The cabin site">The cabin site</a></div>
-      <div><b data-i18n="Files">Files</b><a href="gallery.html" data-i18n="All files">All files</a><a href="imagegen.html" data-i18n="Renders">Renders</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/README.md" target="_blank" rel="noopener">README</a></div>
+      <div><b data-i18n="Files">Files</b><a href="gallery.html" data-i18n="All files">All files</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/README.md" target="_blank" rel="noopener">README</a></div>
       <div><b data-i18n="Repository">Repository</b><a href="https://github.com/MuShan-bit/cabin-77" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="License">License</a></div>
     </div>
     <div class="footer-base"><span>Cabin 77 · 2026 · CC BY 4.0</span><span>12 <span data-i18n="assemblies">assemblies</span> · 41,542 <span data-i18n="triangles">triangles</span> · 302 <span data-i18n="reference renders">reference renders</span> · 382 <span data-i18n="prompts">prompts</span></span></div>
@@ -141,13 +140,19 @@
           <img id="selected-thumb" width="56" height="56" alt="">
           <div><b id="selected-name"></b><span id="selected-meta"></span></div>
         </div>
+        <figure class="combo-preview"><img id="combo-preview-img" alt=""></figure>
+        <div class="combo-views" id="combo-views" role="group" data-i18n-aria="Four views"></div>
         <div id="combo-swap-block">
           <div class="subhead combo-swap-head"><h3 data-i18n="Same kind">Same kind</h3><span id="swap-count"></span></div>
-          <div class="swap-grid" id="swap-grid"></div>
+          <div class="swap-row" id="swap-grid"></div>
         </div>
+        <div class="subhead combo-prompt-head"><h3 data-i18n="Modeling prompt">Modeling prompt</h3><button class="copy-btn" id="combo-copy" type="button" data-i18n="Copy">Copy</button></div>
+        <div class="prompt-box loading" id="combo-prompt-box"><pre id="combo-prompt"></pre></div>
       </section>
-      <div class="subhead combo-head"><h3 data-i18n="Parts">Parts</h3><span id="combo-count"></span></div>
-      <div class="combo-parts" id="combo-parts"></div>
+      <div class="combo-browse" id="combo-browse">
+        <div class="subhead combo-head"><h3 data-i18n="Parts">Parts</h3><span id="combo-count"></span></div>
+        <div class="combo-parts" id="combo-parts"></div>
+      </div>
     </div>
   </div>
 </div>
