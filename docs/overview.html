@@ -13,6 +13,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/i18n.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
 <body>
 <header class="site-header">
@@ -28,7 +29,7 @@
       <b>Cabin 77</b><span data-i18n="Library">Library</span>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#collections" data-i18n="Collections">Collections</a>
+      <a href="#assemblies" data-i18n="Assemblies">Assemblies</a>
       <a href="gallery.html" data-i18n="Files">Files</a>
       <a href="imagegen.html" data-i18n="Renders">Renders</a>
       <a href="https://mushan-bit.github.io/cabin/" target="_blank" rel="noopener"><span data-i18n="Showcase">Showcase</span> ↗</a>
@@ -54,49 +55,28 @@
     </div>
   </section>
 
-  <section class="ov-collections" id="collections">
-    <h2 class="sr-only" data-i18n="Collections">Collections</h2>
+  <section class="ov-assemblies" id="assemblies">
     <div class="wrap">
-      <div class="coll-grid">
-        <article class="coll">
-          <div class="coll-img"><img src="../assets/thumbs/E006.webp" alt="Window frame and blinds" data-parallax="8"><span class="coll-count">15 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="The shell">The shell</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
-        </article>
-        <article class="coll">
-          <div class="coll-img"><img src="../assets/thumbs/E021.webp" alt="Indigo duvet" data-parallax="8"><span class="coll-count">6 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Bed corner">Bed corner</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
-        </article>
-        <article class="coll">
-          <div class="coll-img"><img src="../assets/thumbs/E025.webp" alt="Gaming chair" data-parallax="8"><span class="coll-count">13 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Desk & electronics">Desk &amp; electronics</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
-        </article>
-        <article class="coll">
-          <div class="coll-img"><img src="../assets/thumbs/E023.webp" alt="Bookcase" data-parallax="8"><span class="coll-count">6 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Shelf & storage">Shelf &amp; storage</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
-        </article>
-        <article class="coll">
-          <div class="coll-img"><img src="../assets/thumbs/E037.webp" alt="Trailing plant" data-parallax="8"><span class="coll-count">6 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Plants & pots">Plants &amp; pots</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
-        </article>
-        <article class="coll">
-          <div class="coll-img"><img src="../assets/thumbs/E059.webp" alt="Clothbound book" data-parallax="8"><span class="coll-count">25 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Books">Books</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
-        </article>
-        <article class="coll">
-          <div class="coll-img"><img src="../assets/thumbs/E052.webp" alt="Under-bed LED strip" data-parallax="8"><span class="coll-count">6 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Light">Light</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
-        </article>
-        <article class="coll files-card">
-          <div class="coll-img"><span class="file-stack">77</span></div>
-          <div class="coll-body"><h3 data-i18n="All source files">All source files</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
-        </article>
+      <div class="section-head">
+        <div>
+          <span class="kicker" data-i18n="Assemblies">Assemblies</span>
+          <h2 data-i18n="Twelve assemblies">Twelve assemblies</h2>
+        </div>
+        <p data-i18n="Open any assembly to inspect it part by part.">Open any assembly to inspect it part by part.</p>
       </div>
+      <div class="assembly-grid" id="assembly-grid"></div>
     </div>
   </section>
 
-  <section class="ov-prompts">
-    <h2 class="sr-only" data-i18n="Prompts">Prompts</h2>
+  <section class="ov-prompts" id="prompts">
     <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker" data-i18n="Prompts">Prompts</span>
+          <h2 data-i18n="Every model has a brief">Every model has a brief</h2>
+        </div>
+        <p data-i18n="77 modeling briefs and 305 render prompts, published per file.">77 modeling briefs and 305 render prompts, published per file.</p>
+      </div>
       <img src="media/sheet-example.jpg" width="1198" height="682" loading="lazy" alt="E025 gaming chair contact sheet">
       <div class="links">
         <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/prompts-modeling.md" target="_blank" rel="noopener"><span data-i18n="Read the modeling prompts">Read the modeling prompts</span> ↗</a>
@@ -119,14 +99,38 @@
       </a>
     </div>
     <div class="footer-links">
-      <div><b data-i18n="Library">Library</b><a href="#collections" data-i18n="Collections">Collections</a><a href="https://mushan-bit.github.io/cabin/" target="_blank" rel="noopener" data-i18n="The cabin site">The cabin site</a></div>
+      <div><b data-i18n="Library">Library</b><a href="#assemblies" data-i18n="Assemblies">Assemblies</a><a href="https://mushan-bit.github.io/cabin/" target="_blank" rel="noopener" data-i18n="The cabin site">The cabin site</a></div>
       <div><b data-i18n="Files">Files</b><a href="gallery.html" data-i18n="All files">All files</a><a href="imagegen.html" data-i18n="Renders">Renders</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/README.md" target="_blank" rel="noopener">README</a></div>
       <div><b data-i18n="Repository">Repository</b><a href="https://github.com/MuShan-bit/cabin-77" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="License">License</a></div>
     </div>
-    <div class="footer-base"><span>Cabin 77 · 2026 · CC BY 4.0</span><span>7 <span data-i18n="collections">collections</span> · 41,542 <span data-i18n="triangles">triangles</span> · 302 <span data-i18n="reference renders">reference renders</span> · 382 <span data-i18n="prompts">prompts</span></span></div>
+    <div class="footer-base"><span>Cabin 77 · 2026 · CC BY 4.0</span><span>12 <span data-i18n="assemblies">assemblies</span> · 41,542 <span data-i18n="triangles">triangles</span> · 302 <span data-i18n="reference renders">reference renders</span> · 382 <span data-i18n="prompts">prompts</span></span></div>
   </div>
 </footer>
 
+<div class="modal combo-modal" id="combo-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-combo></div>
+  <div class="modal-panel combo-panel" role="dialog" aria-modal="true" aria-labelledby="combo-title" aria-describedby="combo-intro">
+    <button class="modal-close" id="combo-close" type="button" aria-label="Close">✕</button>
+    <div class="stage combo-stage">
+      <canvas id="combo-canvas"></canvas>
+      <div class="stage-loader" id="combo-loader" data-i18n="Loading assembly…">Loading assembly…</div>
+      <div class="stage-fallback" id="combo-fallback" data-i18n="This browser could not load the 3D preview.">This browser could not load the 3D preview.</div>
+      <div class="stage-tools combo-tools">
+        <button class="btn" id="combo-reset" type="button" data-i18n="Reset view">Reset view</button>
+        <span class="hint" data-i18n="Drag to orbit · scroll to zoom">Drag to orbit · scroll to zoom</span>
+      </div>
+    </div>
+    <div class="modal-info combo-info" id="combo-info">
+      <span class="eyebrow" data-i18n="Assembly">Assembly</span>
+      <h2 id="combo-title"></h2>
+      <p class="combo-intro" id="combo-intro"></p>
+      <div class="subhead combo-head"><h3 data-i18n="Parts">Parts</h3><span id="combo-count"></span></div>
+      <div class="combo-parts" id="combo-parts"></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/catalog.js"></script>
 <script src="assets/parallax.js"></script>
 <script type="module" src="assets/overview.js"></script>
 </body>
