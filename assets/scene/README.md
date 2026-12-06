@@ -6,4 +6,4 @@
 
 The individual assets under <code>assets/models/</code> remain the better source for production: clean origins, per-object materials and editable topology.
 
-Showcase: <code>docs/assembled.html</code> · Full-screen viewer: <code>docs/scene.html</code> · License: CC BY 4.0.
+Room overview: <code>docs/overview.html</code> · Full cabin: <code>https://mushan-bit.github.io/cabin/</code> · Source: <code>https://github.com/MuShan-bit/cabin</code> · License: CC BY 4.0.

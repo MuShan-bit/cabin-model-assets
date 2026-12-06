@@ -100,5 +100,5 @@
 |---|---:|---|
 | [cabin-assembled.glb](../assets/scene/cabin-assembled.glb) | 41.2 MB | all 77 assets merged, embedded textures |
 | [cabin-assembled.blend](../assets/scene/cabin-assembled.blend) | 39.6 MB | Blender 5.2 source scene |
-| [cabin-web.glb](../assets/scene/cabin-web.glb) | 3.9 MB | lightweight web edition |
-| Stats | 41,542 tris · 443 nodes · 359 meshes · 214 materials | [Open the 3D showcase](assembled.html) |
+| [cabin-web.glb](../assets/scene/cabin-web.glb) | 3.7 MB | lightweight web edition |
+| Stats | 41,542 tris · 443 nodes · 359 meshes · 214 materials | [Open the cabin experience](https://mushan-bit.github.io/cabin/) |

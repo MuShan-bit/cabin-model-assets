@@ -1,6 +1,13 @@
 (function () {
   "use strict";
   var data = window.CABIN_CATALOG || { assets: [], categories: [] };
+  var I = window.CABIN_I18N;
+  function t(text) { return I ? I.t(text) : text; }
+  function lang() { return I ? I.lang : "en"; }
+  var VIEW_ZH = { source: "原角度", front: "正视图", right: "右侧视图", top: "顶视图" };
+  function viewLabel(s) {
+    return lang() === "zh" ? (VIEW_ZH[s.view] || s.label || s.view) : (s.view_en || s.view);
+  }
   var ROOT = "../";
   var shortCat = {
     architecture: "Architecture", furniture: "Furniture", electronics: "Electronics",
@@ -33,6 +40,7 @@
   }
 
   function buildChips() {
+    chips.innerHTML = "";
     var all = { id: "all", name: "All" };
     [all].concat(data.categories).forEach(function (c) {
       if (c.id !== "all" && catCount(c.id) === 0) return;
@@ -40,9 +48,9 @@
       b.type = "button";
       if (c.id === state.cat) b.classList.add("active");
       b.setAttribute("aria-pressed", c.id === state.cat ? "true" : "false");
-      b.appendChild(document.createTextNode(c.id === "all" ? "All" : (shortCat[c.id] || c.name)));
+      b.appendChild(document.createTextNode(c.id === "all" ? t("All") : t(shortCat[c.id] || c.name)));
       b.appendChild(el("small", "", String(catCount(c.id))));
-      b.title = (c.name || c.name_zh || "") + " · " + catCount(c.id) + " renders";
+      b.title = (c.name || c.name_zh || "") + " · " + catCount(c.id) + " " + t("renders");
       b.addEventListener("click", function () {
         state.cat = c.id;
         Array.prototype.forEach.call(chips.children, function (n) {
@@ -82,9 +90,10 @@
     fig.appendChild(b);
     var cap = el("figcaption");
     var left = el("span");
-    left.appendChild(el("b", "", it.a.id + " · " + it.s.view));
+    var view = viewLabel(it.s);
+    left.appendChild(el("b", "", it.a.id + " · " + view));
     cap.appendChild(left);
-    cap.appendChild(el("span", "", it.a.name));
+    cap.appendChild(el("span", "", I ? I.name(it.a) : it.a.name));
     fig.appendChild(cap);
     return fig;
   }
@@ -94,7 +103,7 @@
     atlas.innerHTML = "";
     if (!filtered.length) {
       empty.hidden = false;
-      count.textContent = "0 renders";
+      count.textContent = "0 " + t("renders");
       return;
     }
     empty.hidden = true;
@@ -102,8 +111,8 @@
     filtered.forEach(function (it, i) { frag.appendChild(card(it, i)); });
     atlas.appendChild(frag);
     count.textContent = filtered.length === items.length
-      ? items.length + " renders"
-      : filtered.length + " of " + items.length + " renders";
+      ? items.length + " " + t("renders")
+      : filtered.length + " " + t("of") + " " + items.length + " " + t("renders");
   }
 
   // ---------------------------------------------------------------- lightbox
@@ -125,13 +134,14 @@
     lbImg.src = ROOT + it.s.image;
     lbImg.alt = it.a.name + " " + it.s.view_en;
     lbCap.innerHTML = "";
-    lbCap.appendChild(el("b", "", it.a.id + " · " + it.s.view_en + " · " + it.a.name_zh));
-    var p = el("a", "", "extraction prompt ↗");
+    var view = viewLabel(it.s);
+    lbCap.appendChild(el("b", "", it.a.id + " · " + view + " · " + (I ? I.name(it.a) : it.a.name)));
+    var p = el("a", "", t("extraction prompt") + " ↗");
     p.href = ROOT + it.s.prompt;
     p.target = "_blank";
     p.rel = "noopener";
     lbCap.appendChild(p);
-    var g = el("a", "", "open asset ↗");
+    var g = el("a", "", t("open asset") + " ↗");
     g.href = "gallery.html#asset-" + it.a.id;
     g.target = "_blank";
     g.rel = "noopener";
@@ -165,6 +175,11 @@
   var m = /^#asset-(E\d{3})$/.exec(location.hash);
   if (m) { state.q = m[1]; search.value = m[1]; }
 
+  document.addEventListener("cabin:lang", function () {
+    buildChips();
+    render();
+    if (lb.classList.contains("open")) closeLightbox();
+  });
   buildChips();
   render();
 })();

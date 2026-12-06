@@ -250,7 +250,7 @@ def main():
         "glb": "assets/scene/cabin-assembled.glb",
         "blend": "assets/scene/cabin-assembled.blend",
         "web": "assets/scene/cabin-web.glb",
-        "showcase": "docs/assembled.html",
+        "showcase": "https://mushan-bit.github.io/cabin/",
     }
     scene_info = glb_info(ROOT / scene_files["glb"]) if (ROOT / scene_files["glb"]).exists() else {}
     scene = {
@@ -373,10 +373,10 @@ def main():
                   f"| [cabin-assembled.blend](../{scene_files['blend']}) | "
                   f"{(ROOT / scene_files['blend']).stat().st_size / 1000000:.1f} MB | Blender 5.2 source scene |",
                   f"| [cabin-web.glb](../{scene_files['web']}) | "
-                  f"{(ROOT / scene_files['web']).stat().st_size / 1000000:.1f} MB | lightweight web edition |",
+                  f"{(ROOT / scene_files['web']).stat().st_size / 1048576:.1f} MB | lightweight web edition |",
                   f"| Stats | {scene['triangles']:,} tris · {scene_info.get('nodes', 0)} nodes · "
                   f"{scene_info.get('meshes', 0)} meshes · {scene_info.get('materials', 0)} materials | "
-                  f"[Open the 3D showcase](assembled.html) |"]
+                  f"[Open the cabin experience](https://mushan-bit.github.io/cabin/) |"]
     (ROOT / "docs" / "catalog.md").write_text("\n".join(cat_lines) + "\n", encoding="utf-8")
 
     print(json.dumps(stats, ensure_ascii=False, indent=1))

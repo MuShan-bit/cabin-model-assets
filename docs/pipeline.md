@@ -101,12 +101,14 @@ The generated catalog records delivered triangles, budget, material/image counts
 
 ## 6 · Assembly and web export
 
-The cabin assets (E001–E077) were assembled in one Blender scene with a fixed isometric camera and a small studio light rig. That scene produced <code>docs/media/hero.jpg</code>, the assembled showcase renders, and the release-pack composite.
+The cabin assets (E001–E077) were assembled in one Blender scene with a fixed isometric camera and a small studio light rig. That scene produced <code>docs/media/hero.jpg</code>, the assembled room renders, and the release-pack composite.
 
 The assembly is published in two editions:
 
 - **Full fidelity:** <code>assets/scene/cabin-assembled.glb</code> (41.2 MB) and <code>cabin-assembled.blend</code> (39.6 MB). The GLB embeds its textures; the Blender file keeps the assembly, camera and light rig. This is the source of the showcase renders at 1600 px.
-- **Web edition:** <code>assets/scene/cabin-web.glb</code> (3.7 MB), a merged export for the <code>docs/scene.html</code> viewer and the companion Three.js project. It prioritises load time over editability: materials are merged, textures are reduced, and object-level material assignments are simplified.
+- **Web edition:** <code>assets/scene/cabin-web.glb</code> (3.7 MB), a merged export for the <code>docs/overview.html</code> room overview and the companion Three.js project. It prioritises load time over editability: materials are merged, textures are reduced, and object-level material assignments are simplified.
+
+The room overview loads the web edition in Three.js and groups the scene into movable collections: bed, desk, shelf, plants and the fixed shell. <code>docs/overview.html</code> also handles the book-palette tinting (E053–E077), the LED toggle (E047–E052), the explode/reassemble animation, the plant/pot configurator and the EN / 中文 switch in <code>docs/assets/i18n.js</code>. The full experience is the companion cabin site at <code>https://mushan-bit.github.io/cabin/</code>.
 
 The assembled model is best for viewing, staging and quick integration. Use the individual assets for production work.
 
@@ -165,6 +167,6 @@ Reference renders keep the original production filename, for example <code>E025_
 - <code>stats</code>: assets, triangles, budget, renders, prompts, textures, GLB bytes
 - <code>categories</code>: id, English/Chinese name, count
 - <code>assets[]</code>: id, bilingual name, category, difficulty, budget, tris, verts, file paths, GLB statistics, available reference renders, modeling prompt path
-- <code>scene</code>: assembled model paths, GLB statistics, footprint and showcase path
+- <code>scene</code>: assembled model paths, GLB statistics, footprint and the external cabin experience URL
 
 The gallery and the markdown catalog are both generated from this file. If a field is missing, the generator fails rather than silently dropping a link.

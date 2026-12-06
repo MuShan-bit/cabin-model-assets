@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Extraction renders — Cabin 77</title>
+<title data-i18n="Extraction renders — Cabin 77">Extraction renders — Cabin 77</title>
 <meta name="description" content="302 reference renders behind Cabin 77: source-angle plus orthographic front, right and top views for 77 low-poly assets.">
 <meta name="theme-color" content="#f6efe2">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/i18n.js"></script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="gallery.html" aria-label="Cabin 77 home">
+    <a class="brand" href="overview.html" aria-label="Cabin 77 overview">
       <svg width="25" height="25" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
         <rect x="3" y="0" width="2" height="1" fill="#c4622d"/><rect x="0" y="3" width="1" height="2" fill="#c4622d"/>
         <rect x="7" y="3" width="1" height="2" fill="#c4622d"/><rect x="3" y="7" width="2" height="1" fill="#c4622d"/>
@@ -20,57 +21,57 @@
         <rect x="1" y="6" width="1" height="1" fill="#dfae58"/><rect x="6" y="6" width="1" height="1" fill="#dfae58"/>
         <rect x="2" y="2" width="4" height="4" fill="#dfae58"/><rect x="3" y="3" width="2" height="2" fill="#c4622d"/>
       </svg>
-      <b>Cabin 77</b><span>asset kit</span>
+      <b>Cabin 77</b><span data-i18n="Renders">Renders</span>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="gallery.html#kit">Kit</a>
-      <a href="gallery.html#prompts">Prompts</a>
-      <a href="assembled.html">Showcase</a>
-      <a href="imagegen.html">Renders</a>
-      <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/catalog.md">Catalog</a>
-      <a class="gh" href="https://github.com/MuShan-bit/cabin-77">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="overview.html" data-i18n="Room">Room</a>
+      <a href="gallery.html" data-i18n="Files">Files</a>
+      <a href="imagegen.html" data-i18n="Renders">Renders</a>
+      <a href="https://mushan-bit.github.io/cabin/" target="_blank" rel="noopener"><span data-i18n="Showcase">Showcase</span> ↗</a>
+      <a class="gh" href="https://github.com/MuShan-bit/cabin-77">GitHub ↗</a>
+      <button class="lang-toggle" type="button" data-lang-toggle>中文</button>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <section class="atlas-hero">
-    <span class="eyebrow">The reference wall</span>
-    <h1>302 renders. Four strict views each.</h1>
-    <p>Every modeling prompt started with images like these: one source-angle extraction, then orthographic front, right and top views at a fixed scale. Transparent backgrounds were requested; most model outputs came back on white, which is kept here as delivered. Click any image for the prompt that made it.</p>
+    <span class="eyebrow" data-i18n="The reference wall">The reference wall</span>
+    <h1><span data-i18n="302 renders.">302 renders.</span><br><span data-i18n="Four strict views each.">Four strict views each.</span></h1>
+    <p data-i18n="Every modeling prompt started with images like these: one source-angle extraction, then orthographic front, right and top views at a fixed scale. Transparent backgrounds were requested; most model outputs came back on white, which is kept here as delivered. Click any image for the prompt that made it.">Every modeling prompt started with images like these: one source-angle extraction, then orthographic front, right and top views at a fixed scale. Transparent backgrounds were requested; most model outputs came back on white, which is kept here as delivered. Click any image for the prompt that made it.</p>
     <div class="hero-stats">
-      <div><b>302</b><span>renders</span></div>
-      <div><b>77</b><span>assets covered</span></div>
-      <div><b>305</b><span>prompts authored</span></div>
-      <div><b>3</b><span>prompts not rendered</span></div>
+      <div><b>302</b><span data-i18n="renders">renders</span></div>
+      <div><b>77</b><span data-i18n="assets covered">assets covered</span></div>
+      <div><b>305</b><span data-i18n="prompts authored">prompts authored</span></div>
+      <div><b>3</b><span data-i18n="prompts not rendered">prompts not rendered</span></div>
     </div>
   </section>
 
   <div class="atlas-toolbar">
     <div class="search">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
-      <input id="search" type="search" placeholder="Search E025, chair, front…" aria-label="Search renders">
+      <input id="search" type="search" placeholder="Search E025, chair, front…" data-i18n-placeholder="Search E025, chair, front…" aria-label="Search renders">
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
     <span class="count" id="count" style="margin-left:auto">302 renders</span>
   </div>
 
   <div class="atlas-grid" id="atlas" aria-live="polite"></div>
-  <p class="atlas-empty" id="empty" hidden>Nothing matches that filter.</p>
+  <p class="atlas-empty" id="empty" hidden data-i18n="Nothing matches that filter.">Nothing matches that filter.</p>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="gallery.html"><b>Cabin 77</b><span>open kit</span></a>
-      <p class="footer-lede">The pictures behind the models. Full-resolution PNGs live in the v1.0.0 release pack; the web versions here are 720 px on the long edge.</p>
+      <a class="brand" href="overview.html"><b>Cabin 77</b><span data-i18n="Renders">Renders</span></a>
+      <p class="footer-lede" data-i18n="The pictures behind the models. Full-resolution PNGs live in the v1.0.0 release pack; the web versions here are 720 px on the long edge.">The pictures behind the models. Full-resolution PNGs live in the v1.0.0 release pack; the web versions here are 720 px on the long edge.</p>
     </div>
     <div class="footer-links">
-      <div><b>Explore</b><a href="gallery.html#kit">Asset kit</a><a href="scene.html">3D scene</a><a href="gallery.html#prompts">Prompts</a></div>
-      <div><b>Documents</b><a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/prompts-imagegen.md">Extraction prompts</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/catalog.md">Catalog</a></div>
-      <div><b>Source</b><a href="https://github.com/MuShan-bit/cabin-77">GitHub</a><a href="https://github.com/MuShan-bit/cabin-77/releases">Releases</a></div>
+      <div><b data-i18n="Room">Room</b><a href="overview.html" data-i18n="Room overview">Room overview</a><a href="gallery.html" data-i18n="All source files">All source files</a><a href="https://mushan-bit.github.io/cabin/" target="_blank" rel="noopener" data-i18n="The cabin site">The cabin site</a></div>
+      <div><b data-i18n="Documents">Documents</b><a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/prompts-imagegen.md" target="_blank" rel="noopener" data-i18n="Extraction prompts">Extraction prompts</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/catalog.md" target="_blank" rel="noopener" data-i18n="Catalog">Catalog</a></div>
+      <div><b data-i18n="Repository">Repository</b><a href="https://github.com/MuShan-bit/cabin-77" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/MuShan-bit/cabin-77/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="License">License</a></div>
     </div>
-    <div class="footer-base"><span>Cabin 77 · 2026 · CC BY 4.0</span><span>302 / 302 rendered</span></div>
+    <div class="footer-base"><span>Cabin 77 · 2026 · CC BY 4.0</span><span data-i18n="302 / 302 rendered">302 / 302 rendered</span></div>
   </div>
 </footer>
 

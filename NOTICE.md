@@ -29,7 +29,7 @@ If you are a rights holder and believe this file, or any asset derived from it, 
 
 <code>assets/scene/cabin-assembled.glb</code> (41.2 MB) and <code>cabin-assembled.blend</code> (39.6 MB) are the full E001–E077 composite: the GLB has embedded textures, the Blender file keeps the assembly, camera and light rig. The composite is also included in the v1.0.0 release pack.
 
-<code>assets/scene/cabin-web.glb</code> (3.7 MB) is the merged, web-optimized export used by the companion Three.js project 木杉的数字小屋 and by the <code>docs/scene.html</code> live viewer. It differs from the individual source files in topology, texture resolution and material merging. For editing, use the per-asset files or the assembled Blender source.
+<code>assets/scene/cabin-web.glb</code> (3.7 MB) is the merged, web-optimized export used by the companion Three.js project 木杉的数字小屋 and by the <code>docs/overview.html</code> room overview. It differs from the individual source files in topology, texture resolution and material merging. For editing, use the per-asset files or the assembled Blender source.
 
 ## Transparency of the image references
 

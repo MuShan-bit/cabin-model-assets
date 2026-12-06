@@ -5,13 +5,14 @@
 </p>
 
 <p align="center">
-  <b>一间夕阳小屋，拆成 77 件可直接进游戏的模型。</b><br>
-  77 个模块化低多边形资产 · 41,542 三角面 · 302 张参考渲染 · 382 条提示词 · GLB + Blender + PBR 贴图
+  <b>一间夕阳小屋，重新拼好。七个合集，77 个可编辑源文件。</b><br>
+  7 个合集 · 77 个源文件 · 41,542 三角面 · 302 张参考渲染 · 382 条提示词 · GLB + Blender + PBR 贴图
 </p>
 
 <p align="center">
-  <a href="https://mushan-bit.github.io/cabin-77/"><b>在线浏览 ↗</b></a> ·
-  <a href="https://mushan-bit.github.io/cabin-77/docs/assembled.html">组合小屋</a> ·
+  <a href="https://mushan-bit.github.io/cabin/"><b>进入小屋 ↗</b></a> ·
+  <a href="https://mushan-bit.github.io/cabin-77/">房间总览</a> ·
+  <a href="https://mushan-bit.github.io/cabin-77/docs/gallery.html">全部源文件</a> ·
   <a href="docs/catalog.md">资产目录</a> ·
   <a href="docs/prompts-modeling.md">建模提示词</a> ·
   <a href="docs/prompts-imagegen.md">生图提示词</a> ·
@@ -35,29 +36,36 @@
 
 ## 这是什么
 
-把一间暖色小屋拆开，逐件做完。
+把一间暖色小屋，重新拼好。
 
-参考插画里的每一样东西——橙色墙、百叶帘、深蓝被子、电竞椅、25 本独立的书、灯带、薄玻璃——都先用严格正交的多视图参考图提取，再依据一份写明的建模提示词在 Blender 里重建。每份提示词都规定了三角面上限、部件拆分、必须补出的隐藏结构、排除项与验收要求。
+先看房间，而不是清单。参考插画里的每一样东西——橙色墙、百叶帘、深蓝被子、电竞椅、每一本书、灯带、薄玻璃——都先用严格正交的多视图参考图提取，再依据写明的建模提示词在 Blender 里重建。每份提示词都规定了三角面上限、部件拆分、必须补出的隐藏结构、排除项与验收要求。
 
-这里公开的是 **77 件可独立使用的资产**，以及 **382 条**完整提示词。不是一张烘死的场景图，也不是藏在私有流程里的“魔法咒语”。
+最终是 **一间组合完成的小屋，按七个合集呈现**：房间外壳、床角、书桌与电子、搁板与收纳、植物与花盆、书籍、灯带。**77 个文件是零件架，不是标题**：25 本书算一个合集，6 段灯带算两条灯带，总览页按这个口径诚实计数。
 
-两件事让这个仓库有点不同：
+房间总览可以：
 
-1. **资产是模块化的。** 每件都有自己的原点、材质、贴图、GLB 与 Blender 源文件。
-2. **过程是可复查的。** 302 张参考渲染、305 条生图提示词、77 条建模提示词、可机读的目录，以及逐资产的五视图 QC 接触表。
+- 按合集**拆开 / 一键拼合**，房间外壳保持不动。
+- **自由搭配植物与花盆**：3 株植物 × 3 个花盆，共九种组合。
+- 把书籍当作**一个合集换配色**：原色、暖色、冷色。
+- 一键开关两条 **LED 灯带**。
 
-**语言说明：** 提示词保留中文原文（这套素材的生产语言）；资产名为中英双语。几何、面数预算与交付要求不受语言影响。
+**[进入完整小屋体验 ↗](https://mushan-bit.github.io/cabin/)** —— 配套 Three.js 网站；源码在 **[MuShan-bit/cabin](https://github.com/MuShan-bit/cabin)**。
+
+过程仍然全部公开：**382 条提示词**、**302 张提取参考图**、77 条建模提示词、可机读目录，以及逐件的五视图 QC 接触表。
+
+**语言说明：** 提示词保留中文原文（这套素材的生产语言）。网站支持 EN / 中文切换；资产名为中英双语；几何、面数预算与交付要求不受语言影响。
 
 ## 包含什么
 
 | 内容 | 说明 |
 |---|---|
-| **77 个模型** | E001–E077 室内道具。每件均提供 **GLB**（贴图内嵌）与 **Blender 5.2 .blend**。 |
+| **7 个合集** | 房间外壳 · 床角 · 书桌与电子 · 搁板与收纳 · 植物与花盆 · 书籍 · 灯带。 |
+| **77 个源文件** | E001–E077 室内道具。每个文件均提供 **GLB**（贴图内嵌）与 **Blender 5.2 .blend**；书与灯带按设计拆成独立文件。 |
 | **302 张参考渲染** | 长边 720 px 的 WebP；原始分辨率 PNG 在 Release 素材包中。含原角度提取与正交正/右/顶视图。 |
 | **382 条提示词** | **77** 条建模提示词 + **305** 条生图提示词，一条请求一个文件，可直接复制。 |
 | **93 个贴图文件** | 有独立贴图的资产提供散图；GLB 内部已嵌入所用贴图。 |
 | **五视图接触表** | 每件一张 QC 图，例如 <code>assets/models/E025/E025_views.jpg</code>。 |
-| **组合小屋** | 完整 GLB（41.2 MB）+ Blender 源文件（39.6 MB）+ 3.7 MB Web 版，77 件资产合为一个场景。 |
+| **组合小屋** | 完整 GLB（41.2 MB）+ Blender 源文件（39.6 MB）+ 3.7 MB Web 版，77 个文件合为一个场景；总览页可按合集拆解。 |
 | **catalog.json** | 全部资产、面数、预算、文件路径、参考图与提示词路径。 |
 
 总计：**交付 41,542 三角面，上限 43,792（94.9%）**；房间约 **5.8 × 5.8 × 3.3 米**。
@@ -86,25 +94,25 @@ Blender 文件为 Z 轴向上，单位是米；GLB 按 glTF 规范转为 Y 轴�
     <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
     <model-viewer src="assets/models/E025/E025.glb" camera-controls auto-rotate></model-viewer>
 
-### 组合小屋
+### 房间，而不是清单
 
 <p align="center">
   <img src="docs/media/assembled-window.jpg" alt="组合完成的 Cabin 77 小屋：床、夕阳窗、书桌、搁板与灯带在同一场景中。" width="100%">
 </p>
 
-77 件资产重新合并成一个完整场景，提供三种用法：
+完整体验在 **[mushan-bit.github.io/cabin](https://mushan-bit.github.io/cabin/)**：一个可交互的 Three.js 小屋，能查看道具、打开窗帘、看不同时间的窗景。这个仓库保留源文件与组合场景：
 
 - <code>assets/scene/cabin-assembled.glb</code>：41.2 MB 完整模型，443 节点、359 个网格、214 个材质，贴图内嵌。
-- <code>assets/scene/cabin-assembled.blend</code>：39.6 MB Blender 5.2 场景，保留相机与灯光。
-- <code>assets/scene/cabin-web.glb</code>：3.7 MB Web 版，与配套 Three.js 项目使用同一份轻量构建。
+- <code>assets/scene/cabin-assembled.blend</code>：39.6 MB Blender 5.2 场景，保留相机与灯光；贴图已打包。
+- <code>assets/scene/cabin-web.glb</code>：3.7 MB Web 版，用于房间总览与配套小屋网站。
 
-**[打开组合小屋展示](https://mushan-bit.github.io/cabin-77/docs/assembled.html)** · [全屏 3D](https://mushan-bit.github.io/cabin-77/docs/scene.html) · [GLB](assets/scene/cabin-assembled.glb) · [Blender](assets/scene/cabin-assembled.blend)
+**[房间总览](https://mushan-bit.github.io/cabin-77/)** · **[全部源文件](https://mushan-bit.github.io/cabin-77/docs/gallery.html)** · **[完整小屋](https://mushan-bit.github.io/cabin/)** · **[小屋源码](https://github.com/MuShan-bit/cabin)** · [GLB](assets/scene/cabin-assembled.glb) · [Blender](assets/scene/cabin-assembled.blend)
 
-需要干净原点、逐件材质与可编辑拓扑时，仍建议使用单件资产。
+需要干净原点、逐件材质与可编辑拓扑时，使用单件资产；想看房间本身时，从总览开始。
 
 ## 浏览素材
 
-**[交互画廊](https://mushan-bit.github.io/cabin-77/)** 支持搜索、分类筛选、逐件 3D 预览、参考图与提示词复制。
+**[房间总览](https://mushan-bit.github.io/cabin-77/)** 先展示组合好的小屋、七个合集、拆解/拼合、植物花盆搭配与书籍配色。**[源文件浏览器](https://mushan-bit.github.io/cabin-77/docs/gallery.html)** 则是零件架：搜索、分类筛选、逐件 3D 预览、参考图与提示词复制。
 
 | 分类 | 数量 | 三角面 |
 |---|---:|---:|
@@ -184,10 +192,10 @@ Blender 文件为 Z 轴向上，单位是米；GLB 按 glTF 规范转为 Y 轴�
     │  ├─ modeling/E001.md …      逐件建模提示词
     │  └─ imagegen/E001/…         逐张生图提示词
     ├─ docs/
-    │  ├─ gallery.html            素材画廊
+    │  ├─ overview.html           组合小屋：拆解、植物、书籍、中英切换
+    │  ├─ gallery.html            全部 77 个源文件
     │  ├─ imagegen.html           参考图墙
-    │  ├─ assembled.html          组合小屋展示与完整模型
-    │  ├─ scene.html              全屏 3D 场景
+    │  ├─ assets/i18n.js          EN / 中文界面切换
     │  ├─ catalog.md              自动生成的逐件目录
     │  ├─ pipeline.md             技术说明
     │  ├─ prompts-modeling.md     77 条建模提示词合集

@@ -1,6 +1,9 @@
 (function () {
   "use strict";
   var data = window.CABIN_CATALOG || { assets: [], categories: [], stats: {} };
+  var I = window.CABIN_I18N;
+  function t(text) { return I ? I.t(text) : text; }
+  function lang() { return I ? I.lang : "en"; }
   var ROOT = "../";
   var byId = {};
   data.assets.forEach(function (a) { byId[a.id] = a; });
@@ -42,10 +45,15 @@
     if (n > 1048576) return (n / 1048576).toFixed(1) + " MB";
     return Math.round(n / 1024) + " KB";
   }
-  function catLabel(id) { return shortCat[id] || id; }
+  function catLabel(id) { return t(shortCat[id] || id); }
+  var VIEW_ZH = { source: "原角度", front: "正视图", right: "右侧视图", top: "顶视图" };
+  function viewLabel(s) {
+    return lang() === "zh" ? (VIEW_ZH[s.view] || s.label || s.view) : (s.view_en || s.view);
+  }
 
   // ---------------------------------------------------------------- filters
   function buildChips() {
+    chips.innerHTML = "";
     var all = { id: "all", name: "All", name_zh: "全部", count: data.assets.length };
     var items = [all].concat(data.categories);
     items.forEach(function (c) {
@@ -53,9 +61,9 @@
       b.type = "button";
       b.setAttribute("aria-pressed", c.id === state.cat ? "true" : "false");
       if (c.id === state.cat) b.classList.add("active");
-      var label = c.id === "all" ? "All" : (shortCat[c.id] || c.name);
+      var label = c.id === "all" ? t("All") : catLabel(c.id);
       b.appendChild(document.createTextNode(label));
-      b.title = c.name + " · " + c.count + " assets";
+      b.title = t(c.name) + " · " + c.count + " " + t("assets");
       var s = el("small", "", String(c.count));
       b.appendChild(s);
       b.addEventListener("click", function () {
@@ -100,13 +108,15 @@
     thumb.appendChild(el("span", "badge", a.id));
 
     var body = el("div", "card-body");
-    body.appendChild(el("h3", "", a.name));
-    body.appendChild(el("p", "zh", a.name_zh));
+    var primary = I ? I.name(a) : a.name;
+    var secondary = lang() === "zh" ? a.name : a.name_zh;
+    body.appendChild(el("h3", "", primary));
+    body.appendChild(el("p", "zh", secondary));
     var meta = el("div", "meta");
     var left = el("span", "left");
-    var diff = el("span", "diff " + a.difficulty, a.difficulty_en);
+    var diff = el("span", "diff " + a.difficulty, t(a.difficulty_en));
     left.appendChild(diff);
-    left.appendChild(el("span", "", pct(a.tris) + " tris"));
+    left.appendChild(el("span", "", pct(a.tris) + " " + t("tris")));
     meta.appendChild(left);
     meta.appendChild(el("span", "arrow", "↗"));
     body.appendChild(meta);
@@ -122,7 +132,7 @@
     list = sortList(data.assets.filter(matches));
     grid.innerHTML = "";
     if (!list.length) {
-      var empty = el("div", "empty", "No assets match that search.");
+      var empty = el("div", "empty", t("No assets match that search."));
       grid.appendChild(empty);
     } else {
       var frag = document.createDocumentFragment();
@@ -130,8 +140,8 @@
       grid.appendChild(frag);
     }
     count.textContent = list.length === data.assets.length
-      ? data.assets.length + " assets"
-      : list.length + " of " + data.assets.length + " assets";
+      ? data.assets.length + " " + t("assets")
+      : list.length + " " + t("of") + " " + data.assets.length + " " + t("assets");
   }
 
   // ---------------------------------------------------------------- lightbox
@@ -226,43 +236,43 @@
     currentList = list.some(function (x) { return x.id === id; }) ? list : [a];
     var idx = currentList.indexOf(a);
 
-    document.getElementById("m-eyebrow").textContent = a.id + " · " + a.category_en + " · " + a.difficulty_en;
-    document.getElementById("m-title").textContent = a.name;
-    document.getElementById("m-zh").textContent = a.name_zh;
+    document.getElementById("m-eyebrow").textContent = a.id + " · " + t(a.category_en) + " · " + t(a.difficulty_en);
+    document.getElementById("m-title").textContent = I ? I.name(a) : a.name;
+    document.getElementById("m-zh").textContent = lang() === "zh" ? a.name : a.name_zh;
 
     var specs = document.getElementById("m-specs");
     specs.innerHTML = "";
-    specs.appendChild(spec("Triangles", pct(a.tris)));
-    specs.appendChild(spec("Budget", pct(a.budget)));
-    specs.appendChild(spec("Materials", String(a.glb.materials || "—")));
-    specs.appendChild(spec("Textures", String(a.glb.images || 0)));
+    specs.appendChild(spec(t("Triangles"), pct(a.tris)));
+    specs.appendChild(spec(t("Budget"), pct(a.budget)));
+    specs.appendChild(spec(t("Materials"), String(a.glb.materials || "—")));
+    specs.appendChild(spec(t("Textures"), String(a.glb.images || 0)));
 
     var links = document.getElementById("m-links");
     links.innerHTML = "";
     links.appendChild(linkPill(ROOT + a.files.glb, "GLB · " + fmtBytes(a.glb.bytes), true));
-    links.appendChild(linkPill(ROOT + a.files.blend, "Blender", true));
-    links.appendChild(linkPill(ROOT + a.files.views, "5-view sheet", true));
-    links.appendChild(linkPill(ROOT + a.prompt, "Prompt", true));
+    links.appendChild(linkPill(ROOT + a.files.blend, t("Blender"), true));
+    links.appendChild(linkPill(ROOT + a.files.views, t("5-view sheet"), true));
+    links.appendChild(linkPill(ROOT + a.prompt, t("Prompt"), true));
 
     var refs = document.getElementById("m-refs");
     refs.innerHTML = "";
     document.getElementById("m-all-refs").style.display = a.sources.length ? "" : "none";
     if (!a.sources.length) {
-      refs.appendChild(el("p", "refs-note", "No extraction renders were produced for this asset. Its modeling prompt and rendered 5-view sheet are still included."));
+      refs.appendChild(el("p", "refs-note", t("No extraction renders were produced for this asset. Its modeling prompt and rendered 5-view sheet are still included.")));
     }
     a.sources.forEach(function (s) {
       var link = el("a");
       link.href = ROOT + s.image;
       link.setAttribute("aria-label", a.id + " " + s.view + " reference render");
-      link.appendChild(img(ROOT + s.image, a.id + " " + s.view_en + " render", 240, 240));
-      link.appendChild(el("span", "", s.view));
+      link.appendChild(img(ROOT + s.image, a.id + " " + viewLabel(s) + " render", 240, 240));
+      link.appendChild(el("span", "", viewLabel(s)));
       link.addEventListener("click", function (e) {
         e.preventDefault();
         openLightbox(a.sources.map(function (x) {
           return {
-            image: x.image, alt: a.name + " " + x.view_en,
-            caption: a.id + " · " + x.view_en, meta: a.name,
-            href: x.prompt, linkLabel: "Open this prompt ↗"
+            image: x.image, alt: a.name + " " + viewLabel(x),
+            caption: a.id + " · " + viewLabel(x), meta: a.name,
+            href: x.prompt, linkLabel: t("Open this prompt") + " ↗"
           };
         }), a.sources.indexOf(s));
       });
@@ -271,7 +281,7 @@
     document.getElementById("m-all-refs").href = "imagegen.html#asset-" + a.id;
 
     promptBox.classList.add("loading");
-    promptEl.textContent = "Loading prompt…";
+    promptEl.textContent = t("Loading prompt…");
     promptFile.href = ROOT + a.prompt;
     loadPrompt(a);
 
@@ -325,7 +335,7 @@
       }
     }).catch(function () {
       if (current && current.id === a.id) {
-        promptEl.textContent = "Could not load the prompt here. Use “Open prompt.md” to read it on GitHub.";
+        promptEl.textContent = t("Could not load the prompt here. Use “Open prompt.md” to read it on GitHub.");
         promptBox.classList.remove("loading");
       }
     });
@@ -350,7 +360,7 @@
   document.getElementById("m-copy").addEventListener("click", function () {
     var text = promptEl.textContent || "";
     var btn = this;
-    function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1400); }
+    function done() { btn.textContent = t("Copied"); setTimeout(function () { btn.textContent = t("Copy"); }, 1400); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
     } else { fallbackCopy(); }
@@ -400,6 +410,11 @@
     else if (!m && modal.classList.contains("open")) closeModal();
   });
 
+  document.addEventListener("cabin:lang", function () {
+    buildChips();
+    render();
+    if (modal.classList.contains("open")) closeModal();
+  });
   buildChips();
   render();
   fromHash();

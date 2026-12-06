@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "project": "Cabin 77",
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "reference": "reference_scene.png",
  "imagegen_gaps": [
   "E011/E011_window_city_backdrop_source",
@@ -5865,7 +5865,7 @@
    "glb": "assets/scene/cabin-assembled.glb",
    "blend": "assets/scene/cabin-assembled.blend",
    "web": "assets/scene/cabin-web.glb",
-   "showcase": "docs/assembled.html"
+   "showcase": "https://mushan-bit.github.io/cabin/"
   },
   "glb": {
    "bytes": 41152896,

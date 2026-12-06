@@ -65,14 +65,16 @@ scene = cat.get("scene")
 if not scene:
     errors.append("catalog has no assembled scene")
 else:
-    for key in ("glb", "blend", "web", "showcase"):
+    for key in ("glb", "blend", "web"):
         need(scene["files"][key], f"scene {key}")
+    if not str(scene["files"].get("showcase", "")).startswith("http"):
+        need(scene["files"]["showcase"], "scene showcase")
     if scene["assets"] != 77:
         errors.append(f"assembled scene assets = {scene['assets']}")
     if scene["triangles"] != stats["triangles"]:
         errors.append("assembled scene triangle count does not match the set")
 for rel in ("docs/catalog.md", "docs/assets/catalog.js", "docs/gallery.html",
-            "docs/imagegen.html", "docs/scene.html", "docs/assembled.html", "docs/pipeline.md",
+            "docs/overview.html", "docs/imagegen.html", "docs/pipeline.md",
             "README.md", "README.zh-CN.md", "NOTICE.md", "LICENSE", "LICENSE-MIT"):
     need(rel)
 
