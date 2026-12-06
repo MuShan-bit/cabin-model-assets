@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="Cabin 77 — a tiny cabin, put together">Cabin 77 — a tiny cabin, put together</title>
-<meta name="description" content="Cabin 77: one assembled room, seven collections. Explode the room, swap books and plants, then step into the full cabin experience.">
+<title data-i18n="Cabin 77 — Collections">Cabin 77 — Collections</title>
+<meta name="description" content="Cabin 77: an assembled low-poly room, seven collections, 302 reference renders and 382 prompts.">
 <meta name="theme-color" content="#f6efe2">
-<meta property="og:title" content="Cabin 77 — one room, seven collections">
-<meta property="og:description" content="The room first, not the inventory. Explode the assembled cabin, restyle the books, mix plants and pots, and visit the cabin.">
+<meta property="og:title" content="Cabin 77 — Collections">
+<meta property="og:description" content="An assembled low-poly room, seven collections, 302 reference renders and 382 prompts.">
 <meta property="og:image" content="https://mushan-bit.github.io/cabin-77/docs/media/hero.jpg">
+<meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/i18n.js"></script>
@@ -40,57 +41,29 @@
 </header>
 
 <main>
-  <section class="hero ov-hero">
+  <h1 class="sr-only">Cabin 77</h1>
+
+  <section class="ov-hero">
     <div class="wrap">
-      <div>
-        <span class="eyebrow" data-i18n="The assembled room · seven collections">The assembled room · seven collections</span>
-        <h1><span data-i18n="A tiny cabin,">A tiny cabin,</span> <br class="zh-only"><em data-i18n="put together.">put together.</em></h1>
-        <p class="lede" data-i18n="The room first, not the inventory. Seven collections assembled into one scene — the books and light runs counted once, and only the pieces you actually place.">The room first, not the inventory. Seven collections assembled into one scene — the books and light runs counted once, and only the pieces you actually place.</p>
-        <div class="hero-cta">
-          <a class="btn primary" href="#room"><span data-i18n="Explore the assembly">Explore the assembly</span> <span aria-hidden="true">↓</span></a>
-          <a class="btn ghost" href="https://mushan-bit.github.io/cabin/" target="_blank" rel="noopener"><span data-i18n="Step inside the cabin">Step inside the cabin</span> <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="ov-stats">
-          <div><b>7</b><span data-i18n="collections">collections</span></div>
-          <div><b>41,542</b><span data-i18n="triangles">triangles</span></div>
-          <div><b>302</b><span data-i18n="reference renders">reference renders</span></div>
-          <div><b>382</b><span data-i18n="prompts">prompts</span></div>
-        </div>
-      </div>
-      <div>
-        <a class="hero-link" href="https://mushan-bit.github.io/cabin/" data-cabin-link aria-label="Open the cabin experience">
-          <figure class="hero-frame" style="margin:0">
-            <img src="media/hero.jpg" width="1536" height="1024" alt="The assembled Cabin 77 room.">
-          </figure>
-          <span class="hero-cue"><span data-i18n="Click to step inside">Click to step inside</span> <i aria-hidden="true">↗</i></span>
-        </a>
-      </div>
-    </div>
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-inner"><span data-i18n="Seven collections · one room · 77 editable source files">Seven collections · one room · 77 editable source files</span><span>GLB 2.0</span><span>Blender 5.2</span><span>CC BY 4.0</span></div>
+      <a class="hero-link" href="https://mushan-bit.github.io/cabin/" data-cabin-link aria-label="Open the cabin experience">
+        <figure class="hero-frame" style="margin:0">
+          <img src="media/hero.jpg" width="1536" height="1024" alt="The assembled Cabin 77 room.">
+        </figure>
+        <span class="hero-cue"><span data-i18n="Click to step inside">Click to step inside</span> <i aria-hidden="true">↗</i></span>
+      </a>
     </div>
   </section>
 
   <section class="room-stage" id="room">
+    <h2 class="sr-only" data-i18n="Room">Room</h2>
     <div class="wrap">
-      <div class="room-head">
-        <div>
-          <span class="kicker" data-i18n="Interactive assembly">Interactive assembly</span>
-          <h2 data-i18n="One room, one click apart.">One room, one click apart.</h2>
-        </div>
-        <p data-i18n="Explode the contents into their collections, then put them back. Books stay one collection; the lighting stays two runs.">Explode the contents into their collections, then put them back. Books stay one collection; the lighting stays two runs.</p>
-      </div>
       <div class="room-shell">
         <canvas id="room-canvas" class="room-canvas"></canvas>
         <div class="room-vignette"></div>
-        <div class="room-chips">
-          <span class="room-chip"><span data-i18n="7 collections">7 collections</span></span>
-          <span class="room-chip" data-i18n="41,542 triangles">41,542 triangles</span>
-        </div>
         <div class="room-full"><a class="btn" href="https://mushan-bit.github.io/cabin/" target="_blank" rel="noopener"><span data-i18n="Full cabin">Full cabin</span> ↗</a></div>
         <div class="room-bar">
           <div class="room-tools">
-            <button class="btn" id="explode-btn" type="button">Explode</button>
+            <button class="btn" id="explode-btn" type="button" data-i18n="Explode">Explode</button>
             <button class="btn" id="reset-btn" type="button" data-i18n="Reset view">Reset view</button>
           </div>
           <div class="room-variants">
@@ -104,7 +77,7 @@
             </div>
             <div class="v-group">
               <span class="v-label" data-i18n="LED strips">LED strips</span>
-              <button class="switch on" id="led-toggle" type="button"><i></i><span id="led-label">On</span></button>
+              <button class="switch on" id="led-toggle" type="button"><i></i><span id="led-label" data-i18n="On">On</span></button>
             </div>
             <div class="v-group">
               <span class="v-label" data-i18n="Plants">Plants</span>
@@ -119,75 +92,53 @@
   </section>
 
   <section class="ov-collections" id="collections">
+    <h2 class="sr-only" data-i18n="Collections">Collections</h2>
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="kicker" data-i18n="Collections">Collections</span>
-          <h2 data-i18n="Seven collections, not seventy-seven cards.">Seven collections, not seventy-seven cards.</h2>
-        </div>
-        <p data-i18n="Same-type files are grouped. Twenty-five books are one collection; six LED segments are two runs. The counts are honest; the room is the point.">Same-type files are grouped. Twenty-five books are one collection; six LED segments are two runs. The counts are honest; the room is the point.</p>
-      </div>
       <div class="coll-grid">
         <article class="coll">
           <div class="coll-img"><img src="../assets/thumbs/E006.webp" alt="Window frame and blinds"><span class="coll-count">15 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="The shell">The shell</h3><p data-i18n="Floor, walls, window, blinds, door.">Floor, walls, window, blinds, door.</p><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
+          <div class="coll-body"><h3 data-i18n="The shell">The shell</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
         </article>
         <article class="coll">
           <div class="coll-img"><img src="../assets/thumbs/E021.webp" alt="Indigo duvet"><span class="coll-count">6 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Bed corner">Bed corner</h3><p data-i18n="Headboard, frame, sheet, pillow, duvet, rug.">Headboard, frame, sheet, pillow, duvet, rug.</p><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
+          <div class="coll-body"><h3 data-i18n="Bed corner">Bed corner</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
         </article>
         <article class="coll">
           <div class="coll-img"><img src="../assets/thumbs/E025.webp" alt="Gaming chair"><span class="coll-count">13 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Desk & electronics">Desk & electronics</h3><p data-i18n="Desk, chair, monitor, keyboard, mouse, lamp, clock, wall art, headphones.">Desk, chair, monitor, keyboard, mouse, lamp, clock, wall art, headphones.</p><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
+          <div class="coll-body"><h3 data-i18n="Desk & electronics">Desk &amp; electronics</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
         </article>
         <article class="coll">
           <div class="coll-img"><img src="../assets/thumbs/E023.webp" alt="Bookcase"><span class="coll-count">6 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Shelf & storage">Shelf & storage</h3><p data-i18n="Floating shelf, bookcase, boxes, folders.">Floating shelf, bookcase, boxes, folders.</p><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
+          <div class="coll-body"><h3 data-i18n="Shelf & storage">Shelf &amp; storage</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
         </article>
         <article class="coll">
           <div class="coll-img"><img src="../assets/thumbs/E037.webp" alt="Trailing plant"><span class="coll-count">6 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Plants & pots">Plants & pots</h3><p data-i18n="Three plants, three pots. Mix any pair.">Three plants, three pots. Mix any pair.</p><div class="coll-actions"><button type="button" data-open-plants data-i18n="Configure plants">Configure plants</button></div></div>
+          <div class="coll-body"><h3 data-i18n="Plants & pots">Plants &amp; pots</h3><div class="coll-actions"><button type="button" data-open-plants data-i18n="Configure plants">Configure plants</button></div></div>
         </article>
         <article class="coll">
           <div class="coll-img"><img src="../assets/thumbs/E059.webp" alt="Clothbound book"><span class="coll-count">25 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Books">Books</h3><p data-i18n="Twenty-five covers, one collection, three palettes.">Twenty-five covers, one collection, three palettes.</p><div class="coll-actions"><span class="coll-card-note" data-i18n="Palette">Palette</span><div class="coll-styles" aria-label="Book palette"><button class="swatch active" type="button" data-book-style="original"></button><button class="swatch" type="button" data-book-style="warm"></button><button class="swatch" type="button" data-book-style="cool"></button></div><a href="gallery.html" data-i18n="View files">View files</a></div></div>
+          <div class="coll-body"><h3 data-i18n="Books">Books</h3><div class="coll-actions"><span class="coll-card-note" data-i18n="Palette">Palette</span><div class="coll-styles" aria-label="Book palette"><button class="swatch active" type="button" data-book-style="original"></button><button class="swatch" type="button" data-book-style="warm"></button><button class="swatch" type="button" data-book-style="cool"></button></div><a href="gallery.html" data-i18n="View files">View files</a></div></div>
         </article>
         <article class="coll">
           <div class="coll-img"><img src="../assets/thumbs/E052.webp" alt="Under-bed LED strip"><span class="coll-count">6 <span data-i18n="source files">source files</span></span></div>
-          <div class="coll-body"><h3 data-i18n="Light">Light</h3><p data-i18n="Two runs: shelf + bookcase, under-bed.">Two runs: shelf + bookcase, under-bed.</p><div class="coll-actions"><button type="button" data-toggle-led data-i18n="Toggle light">Toggle light</button><a href="gallery.html" data-i18n="View files">View files</a></div></div>
+          <div class="coll-body"><h3 data-i18n="Light">Light</h3><div class="coll-actions"><button type="button" data-toggle-led data-i18n="Toggle light">Toggle light</button><a href="gallery.html" data-i18n="View files">View files</a></div></div>
         </article>
         <article class="coll files-card">
           <div class="coll-img"><span class="file-stack">77</span></div>
-          <div class="coll-body"><h3 data-i18n="All source files">All source files</h3><p data-i18n="The room is seven collections. The files page is the parts bin: 77 individual pieces, including every book and LED segment. Start with the room.">The room is seven collections. The files page is the parts bin: 77 individual pieces, including every book and LED segment. Start with the room.</p><div class="coll-actions"><a href="gallery.html" data-i18n="Browse all 77 files">Browse all 77 files</a></div></div>
+          <div class="coll-body"><h3 data-i18n="All source files">All source files</h3><div class="coll-actions"><a href="gallery.html" data-i18n="View files">View files</a></div></div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="ov-note">
-    <div class="wrap">
-      <div class="note-card">
-        <h2 data-i18n="Why 77 files?">Why 77 files?</h2>
-        <div>
-          <p data-i18n="Every book and LED segment is separately editable. That is 77 source files, not 77 things you would place. The room uses seven collections.">Every book and LED segment is separately editable. That is 77 source files, not 77 things you would place. The room uses seven collections.</p>
-          <a href="gallery.html" data-i18n="Browse the source files">Browse the source files →</a>
-        </div>
       </div>
     </div>
   </section>
 
   <section class="ov-prompts">
+    <h2 class="sr-only" data-i18n="Prompts">Prompts</h2>
     <div class="wrap">
-      <div>
-        <span class="kicker" data-i18n="The paper trail">The paper trail</span>
-        <h2 data-i18n="382 prompts, kept with the parts.">382 prompts, kept with the parts.</h2>
-        <p data-i18n="Every modeled piece has a written brief; every reference render has a prompt. They are published per file, not hidden in a pipeline.">Every modeled piece has a written brief; every reference render has a prompt. They are published per file, not hidden in a pipeline.</p>
-        <div class="links">
-          <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/prompts-modeling.md" target="_blank" rel="noopener" data-i18n="Read the modeling prompts">Read the modeling prompts ↗</a>
-          <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/prompts-imagegen.md" target="_blank" rel="noopener" data-i18n="Read the extraction prompts">Read the extraction prompts ↗</a>
-        </div>
-      </div>
       <img src="media/sheet-example.jpg" width="1198" height="682" loading="lazy" alt="E025 gaming chair contact sheet">
+      <div class="links">
+        <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/prompts-modeling.md" target="_blank" rel="noopener"><span data-i18n="Read the modeling prompts">Read the modeling prompts</span> ↗</a>
+        <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/prompts-imagegen.md" target="_blank" rel="noopener"><span data-i18n="Read the extraction prompts">Read the extraction prompts</span> ↗</a>
+      </div>
     </div>
   </section>
 </main>
@@ -203,14 +154,13 @@
         </svg>
         <b>Cabin 77</b><span data-i18n="Collections">Collections</span>
       </a>
-      <p class="footer-lede" data-i18n="A room, not an inventory.">A room, not an inventory.</p>
     </div>
     <div class="footer-links">
       <div><b data-i18n="Room">Room</b><a href="overview.html#room" data-i18n="Interactive assembly">Interactive assembly</a><a href="#collections" data-i18n="Collections">Collections</a><a href="https://mushan-bit.github.io/cabin/" target="_blank" rel="noopener" data-i18n="The cabin site">The cabin site</a></div>
       <div><b data-i18n="Files">Files</b><a href="gallery.html" data-i18n="All files">All files</a><a href="imagegen.html" data-i18n="Renders">Renders</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/README.md" target="_blank" rel="noopener">README</a></div>
       <div><b data-i18n="Repository">Repository</b><a href="https://github.com/MuShan-bit/cabin-77" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/MuShan-bit/cabin-77/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="License">License</a></div>
     </div>
-    <div class="footer-base"><span>Cabin 77 · 2026 · CC BY 4.0</span><span data-i18n="Seven collections · one room">Seven collections · one room</span></div>
+    <div class="footer-base"><span>Cabin 77 · 2026 · CC BY 4.0</span><span>7 <span data-i18n="collections">collections</span> · 41,542 <span data-i18n="triangles">triangles</span> · 302 <span data-i18n="reference renders">reference renders</span> · 382 <span data-i18n="prompts">prompts</span></span></div>
   </div>
 </footer>
 
@@ -220,12 +170,10 @@
     <button class="plant-close" type="button" data-close-plant aria-label="Close">✕</button>
     <div class="plant-stage"><canvas id="plant-canvas"></canvas><span class="plant-stage-hint" data-i18n="Drag to orbit">Drag to orbit</span><div class="plant-caption" id="plant-caption" aria-live="polite"></div></div>
     <div class="plant-info">
-      <span class="eyebrow" data-i18n="Plants & pots">Plants & pots</span>
-      <h2 id="plant-title" data-i18n="Plant & pot configurator">Plant & pot configurator</h2>
-      <p data-i18n="Choose any foliage and any pot. Nine combinations, one stage.">Choose any foliage and any pot. Nine combinations, one stage.</p>
+      <h2 class="sr-only" id="plant-title" data-i18n="Plant & pot configurator">Plant &amp; pot configurator</h2>
       <div class="plant-group"><h3 data-i18n="Plant">Plant</h3><div class="plant-opts" id="plant-opts"></div></div>
       <div class="plant-group"><h3 data-i18n="Pot">Pot</h3><div class="plant-opts" id="pot-opts"></div></div>
-      <div class="plant-meta"><span data-i18n="Nine combinations">Nine combinations</span><a href="gallery.html" data-i18n="Open files">Open files →</a></div>
+      <div class="plant-meta"><a href="gallery.html"><span data-i18n="Open files">Open files</span> →</a></div>
     </div>
   </div>
 </div>
