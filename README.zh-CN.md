@@ -5,13 +5,13 @@
 </p>
 
 <p align="center">
-  <b>一间夕阳小屋，重新拼好。七个合集，77 个可编辑源文件。</b><br>
-  7 个合集 · 77 个源文件 · 41,542 三角面 · 302 张参考渲染 · 382 条提示词 · GLB + Blender + PBR 贴图
+  <b>一间夕阳小屋，重新拼好。十二个组合，77 个可编辑源文件。</b><br>
+  12 个组合 · 77 个源文件 · 41,542 三角面 · 302 张参考渲染 · 382 条提示词 · GLB + Blender + PBR 贴图
 </p>
 
 <p align="center">
   <a href="https://mushan-bit.github.io/cabin/"><b>进入小屋 ↗</b></a> ·
-  <a href="https://mushan-bit.github.io/cabin-77/">房间总览</a> ·
+  <a href="https://mushan-bit.github.io/cabin-77/">素材库</a> ·
   <a href="https://mushan-bit.github.io/cabin-77/docs/gallery.html">全部源文件</a> ·
   <a href="docs/catalog.md">资产目录</a> ·
   <a href="docs/prompts-modeling.md">建模提示词</a> ·
@@ -38,16 +38,16 @@
 
 把一间暖色小屋，重新拼好。
 
-先看房间，而不是清单。参考插画里的每一样东西——橙色墙、百叶帘、深蓝被子、电竞椅、每一本书、灯带、薄玻璃——都先用严格正交的多视图参考图提取，再依据写明的建模提示词在 Blender 里重建。每份提示词都规定了三角面上限、部件拆分、必须补出的隐藏结构、排除项与验收要求。
+先看组合，而不是清单。参考插画里的每一样东西——橙色墙、百叶帘、深蓝被子、电竞椅、每一本书、灯带、薄玻璃——都先用严格正交的多视图参考图提取，再依据写明的建模提示词在 Blender 里重建。每份提示词都规定了三角面上限、部件拆分、必须补出的隐藏结构、排除项与验收要求。
 
-最终是 **一间组合完成的小屋，按七个合集呈现**：房间外壳、床角、书桌与电子、搁板与收纳、植物与花盆、书籍、灯带。**77 个文件是零件架，不是标题**：25 本书算一个合集，6 段灯带算两条灯带，总览页按这个口径诚实计数。
+最终是 **一间组合完成的小屋，按十二个可拆解的组合呈现**：完整的床、完整的书架、椅子、完整的壁画、完整的窗、洞洞板、桌子、门、床上的小书台、闹钟、地毯与小屋外壳。**77 个文件是零件架，不是标题**：25 本书归入同一类替换，6 段灯带分成两组灯带，素材库按这个口径诚实计数。
 
-房间总览可以：
+素材库可以：
 
-- 按合集**拆开 / 一键拼合**，房间外壳保持不动。
-- **自由搭配植物与花盆**：3 株植物 × 3 个花盆，共九种组合。
-- 把书籍当作**一个合集换配色**：原色、暖色、冷色。
-- 一键开关两条 **LED 灯带**。
+- 任意组合都可**拆开 / 拼合**；左侧看模型，右侧看零件清单。
+- 在 3D 视图或零件列表中**选中部件**，再换成同类的原始模型——书、植物与花盆、收纳盒或文件夹。
+- 完整的窗可以**开合百叶帘**，窗台与窗外城市保持不变。
+- 十二个组合都能单独打开，逐件查看 77 个原始模型。
 
 **[进入完整小屋体验 ↗](https://mushan-bit.github.io/cabin/)** —— 配套 Three.js 网站；源码在 **[MuShan-bit/cabin](https://github.com/MuShan-bit/cabin)**。
 
@@ -59,13 +59,13 @@
 
 | 内容 | 说明 |
 |---|---|
-| **7 个合集** | 房间外壳 · 床角 · 书桌与电子 · 搁板与收纳 · 植物与花盆 · 书籍 · 灯带。 |
+| **12 个组合** | 完整的床 · 完整的书架 · 椅子 · 完整的壁画 · 完整的窗 · 洞洞板 · 桌子 · 门 · 床上的小书台 · 闹钟 · 地毯 · 小屋外壳。 |
 | **77 个源文件** | E001–E077 室内道具。每个文件均提供 **GLB**（贴图内嵌）与 **Blender 5.2 .blend**；书与灯带按设计拆成独立文件。 |
 | **302 张参考渲染** | 长边 720 px 的 WebP；原始分辨率 PNG 在 Release 素材包中。含原角度提取与正交正/右/顶视图。 |
 | **382 条提示词** | **77** 条建模提示词 + **305** 条生图提示词，一条请求一个文件，可直接复制。 |
 | **93 个贴图文件** | 有独立贴图的资产提供散图；GLB 内部已嵌入所用贴图。 |
 | **五视图接触表** | 每件一张 QC 图，例如 <code>assets/models/E025/E025_views.jpg</code>。 |
-| **组合小屋** | 完整 GLB（41.2 MB）+ Blender 源文件（39.6 MB）+ 3.7 MB Web 版，77 个文件合为一个场景；总览页可按合集拆解。 |
+| **组合小屋** | 完整 GLB（41.2 MB）+ Blender 源文件（39.6 MB）+ 3.7 MB Web 版，77 个文件合为一个场景；素材库会把十二个组合拆成各自的原始零件。 |
 | **catalog.json** | 全部资产、面数、预算、文件路径、参考图与提示词路径。 |
 
 总计：**交付 41,542 三角面，上限 43,792（94.9%）**；房间约 **5.8 × 5.8 × 3.3 米**。
@@ -104,15 +104,15 @@ Blender 文件为 Z 轴向上，单位是米；GLB 按 glTF 规范转为 Y 轴�
 
 - <code>assets/scene/cabin-assembled.glb</code>：41.2 MB 完整模型，443 节点、359 个网格、214 个材质，贴图内嵌。
 - <code>assets/scene/cabin-assembled.blend</code>：39.6 MB Blender 5.2 场景，保留相机与灯光；贴图已打包。
-- <code>assets/scene/cabin-web.glb</code>：3.7 MB Web 版，用于房间总览与配套小屋网站。
+- <code>assets/scene/cabin-web.glb</code>：3.7 MB Web 版，用于素材库与配套小屋网站。
 
-**[房间总览](https://mushan-bit.github.io/cabin-77/)** · **[全部源文件](https://mushan-bit.github.io/cabin-77/docs/gallery.html)** · **[完整小屋](https://mushan-bit.github.io/cabin/)** · **[小屋源码](https://github.com/MuShan-bit/cabin)** · [GLB](assets/scene/cabin-assembled.glb) · [Blender](assets/scene/cabin-assembled.blend)
+**[素材库](https://mushan-bit.github.io/cabin-77/)** · **[全部源文件](https://mushan-bit.github.io/cabin-77/docs/gallery.html)** · **[完整小屋](https://mushan-bit.github.io/cabin/)** · **[小屋源码](https://github.com/MuShan-bit/cabin)** · [GLB](assets/scene/cabin-assembled.glb) · [Blender](assets/scene/cabin-assembled.blend)
 
-需要干净原点、逐件材质与可编辑拓扑时，使用单件资产；想看房间本身时，从总览开始。
+需要干净原点、逐件材质与可编辑拓扑时，使用单件资产；想看完整组合而不是零件清单时，从素材库开始。
 
 ## 浏览素材
 
-**[房间总览](https://mushan-bit.github.io/cabin-77/)** 先展示组合好的小屋、七个合集、拆解/拼合、植物花盆搭配与书籍配色。**[源文件浏览器](https://mushan-bit.github.io/cabin-77/docs/gallery.html)** 则是零件架：搜索、分类筛选、逐件 3D 预览、参考图与提示词复制。
+**[素材库](https://mushan-bit.github.io/cabin-77/)** 展示十二个完整组合：可拆开、选中部件并换成同类原始模型；完整的窗还能开合百叶帘。**[源文件浏览器](https://mushan-bit.github.io/cabin-77/docs/gallery.html)** 则是零件架：搜索、分类筛选、逐件 3D 预览、参考图与提示词复制。
 
 | 分类 | 数量 | 三角面 |
 |---|---:|---:|

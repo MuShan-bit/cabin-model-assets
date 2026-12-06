@@ -5,13 +5,13 @@
 </p>
 
 <p align="center">
-  <b>A tiny sunset cabin, put together. Seven collections, 77 editable source files.</b><br>
-  7 collections · 77 source files · 41,542 triangles · 302 renders · 382 prompts · GLB + Blender + PBR textures
+  <b>A tiny sunset cabin, put back together. Twelve assemblies, 77 editable source files.</b><br>
+  12 assemblies · 77 source files · 41,542 triangles · 302 renders · 382 prompts · GLB + Blender + PBR textures
 </p>
 
 <p align="center">
   <a href="https://mushan-bit.github.io/cabin/"><b>Enter the cabin ↗</b></a> ·
-  <a href="https://mushan-bit.github.io/cabin-77/">Room overview</a> ·
+  <a href="https://mushan-bit.github.io/cabin-77/">Asset library</a> ·
   <a href="https://mushan-bit.github.io/cabin-77/docs/gallery.html">Source files</a> ·
   <a href="docs/catalog.md">Catalog</a> ·
   <a href="docs/prompts-modeling.md">Modeling prompts</a> ·
@@ -38,16 +38,16 @@
 
 One warm little room, put back together.
 
-The room comes first, not the inventory. Every object in the reference illustration — the ochre wall, the blinds, the indigo duvet, the gaming chair, each book, the LED strips, the thin window glass — was extracted with strict orthographic reference renders, then rebuilt in Blender against a written modeling prompt with a triangle ceiling, component breakdown, hidden-geometry requirements and an exclusion list.
+The assemblies come first, not the inventory. Every object in the reference illustration — the ochre wall, the blinds, the indigo duvet, the gaming chair, each book, the LED strips, the thin window glass — was extracted with strict orthographic reference renders, then rebuilt in Blender against a written modeling prompt with a triangle ceiling, component breakdown, hidden-geometry requirements and an exclusion list.
 
-The result is **one assembled cabin, presented as seven collections**: the shell, bed corner, desk & electronics, shelf & storage, plants & pots, books, and light. The **77 files are the parts bin**, not the headline: 25 books are one collection, six LED segments are two runs, and the overview counts them honestly.
+The result is **one assembled cabin, presented as twelve splittable assemblies**: the complete bed, bookshelf, chair, wall art, window, pegboard, desk, door, bedside shelf, alarm clock, rug and cabin shell. The **77 files are the parts bin**, not the headline: 25 books share one swap group, six LED segments form two runs, and the library counts them honestly.
 
-The room overview lets you:
+The asset library lets you:
 
-- **Explode / reassemble** the contents by collection, with the shell left standing.
-- **Mix plants and pots** freely: three foliage models × three planters, one configurator.
-- **Restyle the books** as one collection with original, warm and cool palettes.
-- **Switch the LED runs** on and off.
+- **Split / reassemble** any assembly into its source parts, with the model on one side and the part list on the other.
+- **Select a part** in the 3D view or the part list, then swap it for another model of the same kind — books, plants and pots, storage boxes or folders.
+- **Open and close the window blinds** while the sill and city view stay in place.
+- **Open any of the twelve assemblies** on its own and inspect all 77 source models.
 
 **[Enter the full cabin experience ↗](https://mushan-bit.github.io/cabin/)** — the companion Three.js site. Its source is **[MuShan-bit/cabin](https://github.com/MuShan-bit/cabin)**.
 
@@ -59,13 +59,13 @@ The paper trail is still public: all **382 prompts**, **302 extraction renders**
 
 | Component | Detail |
 |---|---|
-| **7 collections** | the shell · bed corner · desk & electronics · shelf & storage · plants & pots · books · light. |
+| **12 assemblies** | complete bed · complete bookshelf · chair · wall art · complete window · pegboard · desk · door · bedside shelf · alarm clock · rug · cabin shell. |
 | **77 source files** | E001–E077 cabin interior. Every file ships as **GLB** (embedded textures) and **Blender 5.2 .blend**; books and LED segments are separate by design. |
 | **302 reference renders** | Web-optimized WebP at 720 px; original-resolution PNGs in the release pack. Source-angle + orthographic front/right/top. |
 | **382 prompts** | **77** modeling prompts, **305** image-extraction prompts. One file per request, ready to copy. |
 | **93 texture files** | Loose maps on the assets; GLBs embed their images. |
 | **5-view contact sheets** | One QC sheet per asset (<code>assets/models/E001/E001_views.jpg</code>, …). |
-| **Assembled cabin** | Full GLB (41.2 MB) + Blender source (39.6 MB) + a 3.7 MB web edition, all 77 files in one scene; the overview explodes it into collections. |
+| **Assembled cabin** | Full GLB (41.2 MB) + Blender source (39.6 MB) + a 3.7 MB web edition, all 77 files in one scene; the asset library splits the twelve assemblies into parts. |
 | **catalog.json** | Every asset, triangle count, budget, file path, reference render and prompt path. |
 
 Totals: **41,542 triangles delivered against a 43,792 ceiling (94.9 %)**, in a room roughly **5.8 × 5.8 × 3.3 m**.
@@ -104,15 +104,15 @@ The full experience lives at **[mushan-bit.github.io/cabin](https://mushan-bit.g
 
 - <code>assets/scene/cabin-assembled.glb</code> — 41.2 MB full-detail model: 443 nodes, 359 meshes, 214 materials, embedded textures.
 - <code>assets/scene/cabin-assembled.blend</code> — 39.6 MB Blender 5.2 scene with the camera and light rig; textures packed.
-- <code>assets/scene/cabin-web.glb</code> — 3.7 MB lightweight web edition used by the room overview and the companion cabin site.
+- <code>assets/scene/cabin-web.glb</code> — 3.7 MB lightweight web edition used by the asset library and the companion cabin site.
 
-**[Room overview](https://mushan-bit.github.io/cabin-77/)** · **[All source files](https://mushan-bit.github.io/cabin-77/docs/gallery.html)** · **[Live cabin](https://mushan-bit.github.io/cabin/)** · **[Cabin source](https://github.com/MuShan-bit/cabin)** · [GLB](assets/scene/cabin-assembled.glb) · [Blender](assets/scene/cabin-assembled.blend)
+**[Asset library](https://mushan-bit.github.io/cabin-77/)** · **[All source files](https://mushan-bit.github.io/cabin-77/docs/gallery.html)** · **[Live cabin](https://mushan-bit.github.io/cabin/)** · **[Cabin source](https://github.com/MuShan-bit/cabin)** · [GLB](assets/scene/cabin-assembled.glb) · [Blender](assets/scene/cabin-assembled.blend)
 
-Use the per-asset files when you need clean origins, per-object materials and editable topology. Use the overview when you want to see the room, not the inventory.
+Use the per-asset files when you need clean origins, per-object materials and editable topology. Use the asset library when you want the complete assemblies, not the inventory.
 
 ## Browse the kit
 
-The **[room overview](https://mushan-bit.github.io/cabin-77/)** starts with the assembled cabin, seven collections, explode/reassemble, the plant/pot configurator and book palettes. The **[source-files browser](https://mushan-bit.github.io/cabin-77/docs/gallery.html)** is the parts bin: search, category filters, a per-asset 3D viewer, reference renders and the modeling prompt in a copy box.
+The **[asset library](https://mushan-bit.github.io/cabin-77/)** presents twelve complete assemblies, each with a split view, part selection and same-kind swaps; the window's blinds open and close. The **[source-files browser](https://mushan-bit.github.io/cabin-77/docs/gallery.html)** is the parts bin: search, category filters, a per-asset 3D viewer, reference renders and the modeling prompt in a copy box.
 
 | Category | Assets | Triangles |
 |---|---:|---:|

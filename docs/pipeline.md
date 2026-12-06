@@ -106,9 +106,9 @@ The cabin assets (E001–E077) were assembled in one Blender scene with a fixed 
 The assembly is published in two editions:
 
 - **Full fidelity:** <code>assets/scene/cabin-assembled.glb</code> (41.2 MB) and <code>cabin-assembled.blend</code> (39.6 MB). The GLB embeds its textures; the Blender file keeps the assembly, camera and light rig. This is the source of the showcase renders at 1600 px.
-- **Web edition:** <code>assets/scene/cabin-web.glb</code> (3.7 MB), a merged export for the <code>docs/overview.html</code> room overview and the companion Three.js project. It prioritises load time over editability: materials are merged, textures are reduced, and object-level material assignments are simplified.
+- **Web edition:** <code>assets/scene/cabin-web.glb</code> (3.7 MB), a merged export for the <code>docs/overview.html</code> asset library and the companion Three.js project. It prioritises load time over editability: materials are merged, textures are reduced, and object-level material assignments are simplified.
 
-The room overview loads the web edition in Three.js and groups the scene into movable collections: bed, desk, shelf, plants and the fixed shell. <code>docs/overview.html</code> also handles the book-palette tinting (E053–E077), the LED toggle (E047–E052), the explode/reassemble animation, the plant/pot configurator and the EN / 中文 switch in <code>docs/assets/i18n.js</code>. The full experience is the companion cabin site at <code>https://mushan-bit.github.io/cabin/</code>.
+The asset library loads the web edition in Three.js and builds each of the twelve assemblies from its source nodes. You can split an assembly, select a part and swap in another model of the same kind — books, plants and pots, storage boxes or folders. The complete window also has an interactive blind rig ported from the companion cabin. <code>docs/assets/i18n.js</code> provides the EN / 中文 switch. The full experience is the companion cabin site at <code>https://mushan-bit.github.io/cabin/</code>.
 
 The assembled model is best for viewing, staging and quick integration. Use the individual assets for production work.
 
