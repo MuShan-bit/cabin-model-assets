@@ -425,14 +425,18 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 .lang-toggle:hover{border-color:var(--ink);color:var(--ink)}
 
 /* ---------- overview hero ---------- */
-.ov-hero{padding:clamp(22px,4vw,40px) 0 24px;position:relative;overflow:hidden}
-.hero-link{display:block;position:relative;text-decoration:none;max-width:1040px;margin:0 auto}
+.ov-hero{padding:clamp(28px,4.5vw,52px) 0 clamp(24px,3vw,36px);position:relative;overflow:hidden}
+.ov-hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:clamp(32px,4.5vw,60px);align-items:center}
+.hero-copy h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,4.8vw,64px);line-height:.98;letter-spacing:-.02em;margin:0 0 18px;max-width:12ch}
+.hero-copy .lede{max-width:42ch}
+.hero-link{display:block;position:relative;text-decoration:none}
 .hero-link .hero-frame{transition:transform .45s cubic-bezier(.2,.6,.2,1),box-shadow .45s}
 .hero-link:hover .hero-frame{transform:rotate(.3deg) translateY(-3px);box-shadow:0 30px 80px rgba(74,48,24,.2)}
 .hero-link:after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.hero-cue{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
-.hero-cue i{font-style:normal;transition:transform .2s}
-.hero-link:hover .hero-cue i{transform:translate(2px,-2px)}
+.hero-guide{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(20,18,16,.56);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f6efe2;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;z-index:3;transition:background .2s,border-color .2s}
+.hero-guide i{font-style:normal;transition:transform .2s}
+.hero-link:hover .hero-guide{background:rgba(20,18,16,.75);border-color:rgba(255,255,255,.5)}
+.hero-link:hover .hero-guide i{transform:translate(2px,-2px)}
 
 /* ---------- room viewer ---------- */
 .room-stage{position:relative;background:#141210;color:#f6efe2;padding:66px 0 58px;margin-top:26px;z-index:1}
@@ -529,6 +533,8 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
   .coll-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:900px){
+  .ov-hero .wrap{grid-template-columns:1fr;gap:30px}
+  .hero-copy h1{max-width:14ch}
   .room-shell{height:min(64vh,620px);min-height:400px}
   .room-variants{gap:6px}
   .plant-panel{grid-template-columns:1fr;grid-template-rows:min(40vh,380px) 1fr}
