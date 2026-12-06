@@ -1,4 +1,4 @@
-import { COMBOS, COMBOS_BY_ID } from "./combo-data.js";
+import { COMBOS, COMBOS_BY_ID, swapCandidates } from "./combo-data.js";
 
 const I = window.CABIN_I18N;
 const t = (text) => (I ? I.t(text) : text);
@@ -17,6 +17,9 @@ function assetName(asset) {
 }
 function assetCategory(asset) {
   return lang() === "zh" ? asset.category_zh : asset.category_en;
+}
+function thumb(asset) {
+  return asset && asset.files ? "../" + asset.files.thumb : "";
 }
 
 /* ------------------------------------------------------------ hero */
@@ -89,7 +92,7 @@ function renderGrid() {
     image.width = combo.image ? 1200 : 600;
     image.height = combo.image ? 900 : 600;
     image.alt = "";
-    image.loading = "lazy";
+    image.loading = "eager";
     image.decoding = "async";
     image.dataset.parallax = "8";
     media.appendChild(image);
@@ -127,6 +130,7 @@ function renderGrid() {
 const modal = document.getElementById("combo-modal");
 const closeButton = document.getElementById("combo-close");
 const panel = modal ? modal.querySelector(".combo-panel") : null;
+const infoEl = document.getElementById("combo-info");
 const titleEl = document.getElementById("combo-title");
 const introEl = document.getElementById("combo-intro");
 const countEl = document.getElementById("combo-count");
@@ -134,12 +138,28 @@ const partsEl = document.getElementById("combo-parts");
 const loaderEl = document.getElementById("combo-loader");
 const fallbackEl = document.getElementById("combo-fallback");
 const resetButton = document.getElementById("combo-reset");
+const explodeButton = document.getElementById("combo-explode");
+const blindsRow = document.getElementById("combo-blinds-row");
+const blindsButton = document.getElementById("combo-blinds");
+const blindsState = document.getElementById("combo-blinds-state");
+const selectedEl = document.getElementById("combo-selected");
+const selectedThumb = document.getElementById("selected-thumb");
+const selectedName = document.getElementById("selected-name");
+const selectedMeta = document.getElementById("selected-meta");
+const clearButton = document.getElementById("combo-clear");
+const swapBlock = document.getElementById("combo-swap-block");
+const swapCount = document.getElementById("swap-count");
+const swapGrid = document.getElementById("swap-grid");
 
 let currentCombo = null;
+let currentAssets = [];
+let selectedIndex = -1;
 let lastFocus = null;
 let viewer = null;
 let viewerPromise = null;
 let openToken = 0;
+let exploded = false;
+let blindsOpen = true;
 
 function showLoader() {
   loaderEl.style.display = "";
@@ -150,38 +170,129 @@ function showFallback() {
   fallbackEl.classList.add("show");
 }
 
-function renderInfo(combo) {
-  titleEl.textContent = comboName(combo);
-  introEl.textContent = comboIntro(combo);
-  countEl.textContent = combo.assets.length + " " + t("parts");
+function renderParts() {
+  countEl.textContent = currentAssets.length + " " + t("parts");
   partsEl.textContent = "";
   const groups = new Map();
-  for (const id of combo.assets) {
+  currentAssets.forEach(function (id, index) {
     const asset = assetsById.get(id);
-    if (!asset) continue;
+    if (!asset) return;
     if (!groups.has(asset.category)) groups.set(asset.category, []);
-    groups.get(asset.category).push(asset);
-  }
-  for (const assets of groups.values()) {
+    groups.get(asset.category).push({ asset: asset, index: index });
+  });
+  for (const entries of groups.values()) {
     const head = document.createElement("div");
     head.className = "combo-group";
-    head.textContent = assetCategory(assets[0]);
+    head.textContent = assetCategory(entries[0].asset);
     partsEl.appendChild(head);
-    for (const asset of assets) {
-      const figure = document.createElement("figure");
-      figure.className = "combo-part";
-      figure.dataset.asset = asset.id;
+    for (const entry of entries) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "combo-part" + (entry.index === selectedIndex ? " is-selected" : "");
+      button.dataset.index = String(entry.index);
+      button.setAttribute("aria-pressed", entry.index === selectedIndex ? "true" : "false");
       const image = document.createElement("img");
-      image.src = "../" + asset.files.thumb;
+      image.src = thumb(entry.asset);
       image.alt = "";
       image.loading = "lazy";
       image.decoding = "async";
-      const caption = document.createElement("figcaption");
-      caption.textContent = assetName(asset);
-      figure.append(image, caption);
-      partsEl.appendChild(figure);
+      const name = document.createElement("span");
+      name.className = "combo-part-name";
+      name.textContent = assetName(entry.asset);
+      button.append(image, name);
+      partsEl.appendChild(button);
     }
   }
+}
+
+function renderSelected() {
+  const asset = selectedIndex >= 0 ? assetsById.get(currentAssets[selectedIndex]) : null;
+  if (!asset) {
+    selectedEl.hidden = true;
+    selectedIndex = -1;
+    swapGrid.textContent = "";
+    return;
+  }
+  selectedEl.hidden = false;
+  selectedThumb.src = thumb(asset);
+  selectedName.textContent = assetName(asset);
+  selectedMeta.textContent = assetCategory(asset) + " · " + asset.tris + " " + t("triangles");
+  const candidates = swapCandidates(asset.id)
+    .filter((id) => id !== asset.id)
+    .map((id) => assetsById.get(id))
+    .filter(Boolean);
+  swapBlock.hidden = candidates.length === 0;
+  swapCount.textContent = candidates.length ? candidates.length + " " + t("parts") : "";
+  swapGrid.textContent = "";
+  for (const candidate of candidates) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "swap-item";
+    button.dataset.asset = candidate.id;
+    const image = document.createElement("img");
+    image.src = thumb(candidate);
+    image.alt = "";
+    image.loading = "eager";
+    image.decoding = "async";
+    const name = document.createElement("span");
+    name.textContent = assetName(candidate);
+    button.append(image, name);
+    swapGrid.appendChild(button);
+  }
+}
+
+function updateBlinds() {
+  if (!blindsButton) return;
+  blindsButton.setAttribute("aria-pressed", blindsOpen ? "false" : "true");
+  blindsState.textContent = t(blindsOpen ? "Open" : "Closed");
+}
+
+function updateControls() {
+  if (!explodeButton) return;
+  explodeButton.hidden = currentAssets.length < 2;
+  explodeButton.textContent = t(exploded ? "Reassemble" : "Explode");
+  explodeButton.setAttribute("aria-pressed", exploded ? "true" : "false");
+  const hasBlinds = currentAssets.indexOf("E009") !== -1;
+  blindsRow.hidden = !hasBlinds;
+  if (hasBlinds) updateBlinds();
+}
+
+function renderInfo() {
+  if (!currentCombo) return;
+  titleEl.textContent = comboName(currentCombo);
+  introEl.textContent = comboIntro(currentCombo);
+  renderParts();
+  renderSelected();
+  updateControls();
+}
+
+function selectPart(index) {
+  if (index < 0) {
+    clearSelection();
+    return;
+  }
+  if (index >= currentAssets.length) return;
+  selectedIndex = index;
+  renderParts();
+  renderSelected();
+  if (viewer) viewer.select(index);
+  if (infoEl) infoEl.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function clearSelection() {
+  selectedIndex = -1;
+  renderParts();
+  renderSelected();
+  if (viewer) viewer.clearSelection();
+}
+
+function replacePart(assetId) {
+  if (!viewer || selectedIndex < 0) return;
+  const ids = viewer.replace(selectedIndex, assetId);
+  if (!ids) return;
+  currentAssets = ids;
+  renderParts();
+  renderSelected();
 }
 
 function trapFocus(event) {
@@ -199,14 +310,23 @@ function trapFocus(event) {
   }
 }
 
+function handleViewerSelect(index) {
+  if (index < 0) clearSelection();
+  else selectPart(index);
+}
+
 function openCombo(id, push) {
   const combo = COMBOS_BY_ID.get(id);
   if (!combo || !modal) return;
   if (!modal.classList.contains("open")) lastFocus = document.activeElement;
   currentCombo = combo;
+  currentAssets = combo.assets.slice();
+  selectedIndex = -1;
+  exploded = false;
+  blindsOpen = true;
   openToken += 1;
   const token = openToken;
-  renderInfo(combo);
+  renderInfo();
   if (!modal.classList.contains("open")) {
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
@@ -219,12 +339,20 @@ function openCombo(id, push) {
   }
   if (!viewerPromise) viewerPromise = import("./combo-viewer.js");
   viewerPromise
-    .then((module) => {
-      if (token !== openToken) return undefined;
+    .then(function (module) {
+      if (token !== openToken) return null;
       viewer = module;
-      return module.mount(combo);
+      return module.mount(combo, { onSelect: handleViewerSelect }).then(function (state) {
+        if (token !== openToken) return;
+        if (state && state.assetIds) {
+          currentAssets = state.assetIds;
+          renderParts();
+          renderSelected();
+        }
+        updateControls();
+      });
     })
-    .catch(() => {
+    .catch(function () {
       if (token === openToken) showFallback();
     });
 }
@@ -235,6 +363,10 @@ function closeCombo(fromHash) {
   if (viewer) viewer.unmount();
   viewer = null;
   currentCombo = null;
+  currentAssets = [];
+  selectedIndex = -1;
+  exploded = false;
+  blindsOpen = true;
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("has-modal");
@@ -265,6 +397,36 @@ if (modal) {
   });
   if (closeButton) closeButton.addEventListener("click", function () { closeCombo(false); });
   if (resetButton) resetButton.addEventListener("click", function () { if (viewer) viewer.reset(); });
+  if (explodeButton) {
+    explodeButton.addEventListener("click", function () {
+      if (!viewer) return;
+      exploded = viewer.toggleExplode();
+      updateControls();
+    });
+  }
+  if (blindsButton) {
+    blindsButton.addEventListener("click", function () {
+      if (!viewer) return;
+      blindsOpen = !blindsOpen;
+      viewer.setBlinds(blindsOpen);
+      updateBlinds();
+    });
+  }
+  if (clearButton) clearButton.addEventListener("click", clearSelection);
+  if (partsEl) {
+    partsEl.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-index]");
+      if (!button) return;
+      selectPart(Number(button.dataset.index));
+    });
+  }
+  if (swapGrid) {
+    swapGrid.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-asset]");
+      if (!button) return;
+      replacePart(button.dataset.asset);
+    });
+  }
   document.addEventListener("keydown", function (event) {
     if (!modal.classList.contains("open")) return;
     if (event.key === "Escape") {
@@ -279,7 +441,7 @@ if (modal) {
 
 document.addEventListener("cabin:lang", function () {
   renderGrid();
-  if (currentCombo) renderInfo(currentCombo);
+  if (currentCombo) renderInfo();
 });
 
 renderGrid();

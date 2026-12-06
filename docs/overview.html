@@ -62,7 +62,7 @@
           <span class="kicker" data-i18n="Assemblies">Assemblies</span>
           <h2 data-i18n="Twelve assemblies">Twelve assemblies</h2>
         </div>
-        <p data-i18n="Open any assembly to inspect it part by part.">Open any assembly to inspect it part by part.</p>
+        <p data-i18n="Open any assembly to split it, select a part and swap it for another of the same kind.">Open any assembly to split it, select a part and swap it for another of the same kind.</p>
       </div>
       <div class="assembly-grid" id="assembly-grid"></div>
     </div>
@@ -77,7 +77,7 @@
         </div>
         <p data-i18n="77 modeling briefs and 305 render prompts, published per file.">77 modeling briefs and 305 render prompts, published per file.</p>
       </div>
-      <img src="media/sheet-example.jpg" width="1198" height="682" loading="lazy" alt="E025 gaming chair contact sheet">
+      <img src="media/sheet-example.jpg" width="1198" height="682" loading="eager" alt="E025 gaming chair contact sheet">
       <div class="links">
         <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/prompts-modeling.md" target="_blank" rel="noopener"><span data-i18n="Read the modeling prompts">Read the modeling prompts</span> ↗</a>
         <a href="https://github.com/MuShan-bit/cabin-77/blob/main/docs/prompts-imagegen.md" target="_blank" rel="noopener"><span data-i18n="Read the extraction prompts">Read the extraction prompts</span> ↗</a>
@@ -115,7 +115,8 @@
       <canvas id="combo-canvas"></canvas>
       <div class="stage-loader" id="combo-loader" data-i18n="Loading assembly…">Loading assembly…</div>
       <div class="stage-fallback" id="combo-fallback" data-i18n="This browser could not load the 3D preview.">This browser could not load the 3D preview.</div>
-      <div class="stage-tools combo-tools">
+      <div class="stage-tools">
+        <button class="btn" id="combo-explode" type="button" data-i18n="Explode">Explode</button>
         <button class="btn" id="combo-reset" type="button" data-i18n="Reset view">Reset view</button>
         <span class="hint" data-i18n="Drag to orbit · scroll to zoom">Drag to orbit · scroll to zoom</span>
       </div>
@@ -124,6 +125,27 @@
       <span class="eyebrow" data-i18n="Assembly">Assembly</span>
       <h2 id="combo-title"></h2>
       <p class="combo-intro" id="combo-intro"></p>
+      <div class="combo-option" id="combo-blinds-row" hidden>
+        <span data-i18n="Blinds">Blinds</span>
+        <button class="combo-switch" id="combo-blinds" type="button" aria-pressed="false">
+          <span class="combo-switch-track" aria-hidden="true"></span>
+          <span id="combo-blinds-state">Open</span>
+        </button>
+      </div>
+      <section class="combo-selected" id="combo-selected" aria-labelledby="combo-selected-label" hidden>
+        <div class="combo-selected-head">
+          <h3 id="combo-selected-label" data-i18n="Selected part">Selected part</h3>
+          <button class="combo-clear" id="combo-clear" type="button" data-i18n="Clear">Clear</button>
+        </div>
+        <div class="selected-card">
+          <img id="selected-thumb" width="56" height="56" alt="">
+          <div><b id="selected-name"></b><span id="selected-meta"></span></div>
+        </div>
+        <div id="combo-swap-block">
+          <div class="subhead combo-swap-head"><h3 data-i18n="Same kind">Same kind</h3><span id="swap-count"></span></div>
+          <div class="swap-grid" id="swap-grid"></div>
+        </div>
+      </section>
       <div class="subhead combo-head"><h3 data-i18n="Parts">Parts</h3><span id="combo-count"></span></div>
       <div class="combo-parts" id="combo-parts"></div>
     </div>
